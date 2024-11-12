@@ -15,7 +15,7 @@ public class Game {
     private Screen screen;
     private ArrayList<Block> blocks = new ArrayList<>();
     private int blocks_size = 5;
-    Platform platform = new Platform(34, 40, 20);
+    Platform platform = new Platform(25, 40, 20);
 
 
     private void draw() throws IOException{

@@ -5,47 +5,51 @@ import com.googlecode.lanterna.TextColor;
 import java.io.IOException;
 
 public class Platform {
-    private int x;
-    private final int y;
+    private Position position;
     private final int space_size;
 
     public Platform(int x, int y, int space_size){
-        this.x = x;
-        this.y = y;
+        position = new Position(x,y);
         this.space_size = space_size;
     }
 
-    public int getX() {
-        return x;
+    public int getX(){
+        return position.getX();
     }
 
-    public int getY() {
-        return y;
+    public int getY(){
+        return position.getY();
     }
 
-    public void setX(int x) {
-        this.x = x;
+    public void setX(int x){
+        position.setX(x);
     }
 
-    private String getRectangleString() {
+    public void setY(int y){
+        position.setY(y);
+    }
+
+    private String getRectangleString(){
         return " ".repeat(space_size);
     }
 
     public void moveLeft() {
-        if (x > 0) {
-            x -= 1;
+        if (position.getX() > 0) {
+            position.setX(position.getX() - 1);
         }
     }
 
     public void moveRight() {
-        if (x < (75-space_size)) {
-            x += 1;
+        if (position.getX() < (75 - space_size)) {
+            position.setX(position.getX() + 1);
         }
     }
 
+
+
     public void draw(TextGraphics graphics) throws IOException {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#D6DEE2"));
-        graphics.putString(x,y, getRectangleString());
+        graphics.putString(position.getX(),position.getY(), getRectangleString());
     }
 
 }
