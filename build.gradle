@@ -4,7 +4,7 @@ plugins {
 }
 
 application {
-    mainClass.set("Game")
+    mainClass.set("BlockBuster")
 }
 
 group = 'com.t07g02.blockbuster'
