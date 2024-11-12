@@ -1,4 +1,4 @@
-import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -15,6 +15,32 @@ public class Game {
     private Screen screen;
     private ArrayList<Block> blocks = new ArrayList<>();
     private int blocks_size = 5;
+    Platform platform = new Platform(34, 40, 20);
+
+
+    private void draw() throws IOException{
+        screen.clear();
+        TextGraphics graphics = screen.newTextGraphics();
+        platform.draw(graphics);
+        for(int i = 0; i < blocks_size; i++){
+            blocks.get(i).draw(screen.newTextGraphics());
+        }
+        screen.refresh();
+    }
+
+
+    private void processKey(KeyStroke key) throws IOException {
+        switch (key.getKeyType()) {
+            case KeyType.ArrowLeft:
+                platform.moveLeft();
+                break;
+            case KeyType.ArrowRight:
+                platform.moveRight();
+                break;
+        }
+    }
+
+
     public Game(){
         try {
             int b_x = 0;
@@ -32,6 +58,7 @@ public class Game {
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -43,26 +70,23 @@ public class Game {
             blocks_size--;
         }
     }
-    private void draw() throws IOException{
-        screen.clear();
-        for(int i = 0; i < blocks_size; i++){
-            blocks.get(i).draw(screen.newTextGraphics());
-        }
-        screen.refresh();
-    }
 
     public void run() throws IOException{
         while(true) {
             this.draw();
             KeyStroke key = screen.readInput();
-            if ((key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')) {
+            processKey(key);
+            if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')
                 screen.close();
-                break;
-            }
-            else if ((key.getKeyType() == KeyType.Character && key.getCharacter() == 'm')) {
+            if ((key.getKeyType() == KeyType.Character && key.getCharacter() == 'm')) {
                 destroyFirstBlock();
+            }
+
+            if (key.getKeyType() == KeyType.EOF){
+                break;
             }
 
         }
     }
+
 }
