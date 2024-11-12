@@ -1,0 +1,61 @@
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Arena {
+    private int width;
+    private int height;
+    private ArrayList<Block> blocks = new ArrayList<>();
+    private int blocks_size_x = 7;
+    private int blocks_size_y = 3;
+    private int blocks_size = blocks_size_x*blocks_size_y;
+    Platform platform = new Platform(34, 40, 20);
+    public Arena(int width, int height){
+        this.width = width;
+        this.height = height;
+        this.createBlocks();
+    }
+    private void createBlocks(){
+
+        int b_y = 0;
+        for(int j = 0; j < blocks_size_y; j++) {
+            int b_x = 0;
+            for (int i = 0; i < blocks_size_x; i++) {
+                Block block = new Block(b_x, b_y);
+                b_x += 11;
+                blocks.add(block);
+            }
+            b_y+=3;
+        }
+    }
+
+    public void destroyFirstBlock(){
+        if (blocks_size > 0){
+            blocks.removeFirst();
+            blocks_size--;
+        }
+    }
+
+    public void processKey(KeyStroke key) throws IOException {
+        switch (key.getKeyType()) {
+            case KeyType.ArrowLeft:
+                platform.moveLeft();
+                break;
+            case KeyType.ArrowRight:
+                platform.moveRight();
+                break;
+        }
+    }
+
+    public void draw(TextGraphics graphics) throws IOException {
+        platform.draw(graphics);
+        for(int i = 0; i < blocks_size; i++){
+            blocks.get(i).draw(graphics);
+        }
+    }
+
+}
