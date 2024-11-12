@@ -1,4 +1,6 @@
-import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
@@ -11,6 +13,33 @@ import java.io.IOException;
 public class Game {
     private Screen screen;
 
+    Platform platform = new Platform(34, 40, 20);
+
+
+    private void draw() throws IOException{
+        screen.clear();
+        TextGraphics graphics = screen.newTextGraphics();
+        platform.draw(graphics);
+        screen.refresh();
+    }
+
+
+    private void processKey(KeyStroke key) throws IOException {
+        switch (key.getKeyType()) {
+            case KeyType.ArrowLeft:
+                platform.moveLeft();
+                break;
+            case KeyType.ArrowRight:
+                platform.moveRight();
+                break;
+            case KeyType.Character:
+                if ('q' == key.getCharacter()) {
+                    screen.close();
+                }
+        }
+    }
+
+
     public Game(){
         try {
             TerminalSize terminalSize = new TerminalSize(75,45 );
@@ -21,19 +50,25 @@ public class Game {
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
 
-    private void draw() throws IOException{
-        screen.clear();
-        screen.setCharacter(10,10, TextCharacter.fromCharacter('N')[0]);
-        screen.refresh();
-    }
 
     public void run() throws IOException{
-        draw();
+        while(true) {
+            this.draw();
+            KeyStroke key = screen.readInput();
+            processKey(key);
+            if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')
+                screen.close();
+            if (key.getKeyType() == KeyType.EOF){
+                break;
+            }
+        }
     }
+
 }
