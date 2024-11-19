@@ -1,4 +1,5 @@
-import com.googlecode.lanterna.graphics.TextGraphics;
+package com.aor.blockbuster.model;
+
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -8,7 +9,6 @@ import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TerminalPosition;
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class Game {
     private Screen screen;

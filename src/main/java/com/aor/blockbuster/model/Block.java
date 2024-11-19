@@ -1,7 +1,7 @@
-import com.googlecode.lanterna.TextCharacter;
+package com.aor.blockbuster.model;
+
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
 import java.util.Random;

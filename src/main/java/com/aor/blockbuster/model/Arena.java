@@ -1,10 +1,11 @@
+package com.aor.blockbuster.model;
+
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Arena {
     private int width;

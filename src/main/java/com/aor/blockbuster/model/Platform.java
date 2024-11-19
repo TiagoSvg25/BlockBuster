@@ -1,3 +1,5 @@
+package com.aor.blockbuster.model;
+
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 

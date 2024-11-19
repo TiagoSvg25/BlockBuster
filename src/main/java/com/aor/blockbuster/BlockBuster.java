@@ -1,3 +1,7 @@
+package com.aor.blockbuster;
+
+import com.aor.blockbuster.model.Game;
+
 import java.io.IOException;
 
 public class BlockBuster {
