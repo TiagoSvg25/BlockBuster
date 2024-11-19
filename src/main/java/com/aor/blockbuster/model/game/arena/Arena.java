@@ -1,6 +1,8 @@
 package com.aor.blockbuster.model.game.arena;
 
 import com.aor.blockbuster.model.game.elements.Block;
+import com.aor.blockbuster.model.game.elements.Ball;
+import com.aor.blockbuster.model.game.elements.Element;
 import com.aor.blockbuster.model.game.elements.NormalBlock;
 import com.aor.blockbuster.model.game.elements.Platform;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -9,15 +11,19 @@ import com.googlecode.lanterna.input.KeyType;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Arena{
     private int width;
     private int height;
-    private ArrayList<Block> blocks = new ArrayList<>();
-    private int blocks_size_x = 7;
-    private int blocks_size_y = 3;
-    private int blocks_size = blocks_size_x*blocks_size_y;
+    private List<Element> blocks = new ArrayList<>();
     Platform platform = new Platform(34, 40, 20);
+    Ball ball = new Ball(34, 30);
+
+    //private int blocks_size_x = 7;
+    //private int blocks_size_y = 3;
+    //private int blocks_size = blocks_size_x*blocks_size_y;
+
 
     public Arena(int width, int height){
         this.width = width;
@@ -37,13 +43,24 @@ public class Arena{
             b_y+=3;
         }
     }
-
-    public void destroyFirstBlock(){
-        if (blocks_size > 0){
-            blocks.removeFirst();
-            blocks_size--;
-        }
+    public List<Element> getBlocks(){
+        return blocks;
     }
+    public Platform getPlatform(){
+        return platform;
+    }
+
+    public Ball getBall(){
+        return ball;
+    }
+
+
+    //public void destroyFirstBlock(){
+    //    if (blocks_size > 0){
+    //        blocks.removeFirst();
+    //        blocks_size--;
+    //    }
+    //}
 
     public void processKey(KeyStroke key) throws IOException {
         switch (key.getKeyType()) {

@@ -27,5 +27,4 @@ public class Ball extends Element{
         this.velocity_y = velocity_y;
     }
 
-
 }
