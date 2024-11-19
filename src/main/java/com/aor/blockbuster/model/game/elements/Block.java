@@ -1,8 +1,19 @@
 package com.aor.blockbuster.model.game.elements;
 
-import javax.lang.model.element.Element;
 
-public interface Block extends Element {
-    void hit();
-    boolean isDestroyed();
+public abstract class Block extends Element {
+    private boolean destroyed;
+
+    public Block(int x, int y) {
+        super(x, y);
+        this.destroyed = false;
+    }
+
+    public void hit() {
+        this.destroyed = true;
+    }
+
+    public boolean isDestroyed() {
+        return destroyed;
+    }
 }
