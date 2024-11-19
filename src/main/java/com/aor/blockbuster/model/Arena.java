@@ -7,7 +7,7 @@ import com.googlecode.lanterna.input.KeyType;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class Arena {
+public class Arena{
     private int width;
     private int height;
     private ArrayList<Block> blocks = new ArrayList<>();
