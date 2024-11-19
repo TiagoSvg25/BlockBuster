@@ -1,7 +1,5 @@
 package com.aor.blockbuster.model.game.elements;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public class Ball extends Element{
     private int velocity_x;
     private int velocity_y;
