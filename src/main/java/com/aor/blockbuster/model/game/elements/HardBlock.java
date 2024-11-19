@@ -1,9 +1,10 @@
 package com.aor.blockbuster.model.game.elements;
 
-public class HardBlock implements Block{
+public class HardBlock extends Block{
     private int hits;
 
-    public HardBlock() {
+    public HardBlock(int x, int y) {
+        super(x,y);
         this.hits = 0;
     }
 

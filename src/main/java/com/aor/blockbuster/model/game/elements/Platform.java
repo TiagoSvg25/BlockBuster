@@ -26,6 +26,7 @@ public class Platform extends Element{
         }
     }
 
+
     public void moveRight() {
         if (position.getX() < (75 - space_size)) {
             position.getRight();
