@@ -1,5 +1,7 @@
-package com.aor.blockbuster.model;
+package com.aor.blockbuster.model.game.arena;
 
+import com.aor.blockbuster.model.game.elements.Block;
+import com.aor.blockbuster.model.game.elements.Platform;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;

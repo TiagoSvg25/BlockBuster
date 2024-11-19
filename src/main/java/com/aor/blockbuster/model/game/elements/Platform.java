@@ -1,34 +1,19 @@
-package com.aor.blockbuster.model;
+package com.aor.blockbuster.model.game.elements;
 
+import com.aor.blockbuster.model.Position;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 
 
 import java.io.IOException;
 
-public class Platform {
+public class Platform extends Element{
     private Position position;
     private final int space_size;
 
     public Platform(int x, int y, int space_size){
-        position = new Position(x,y);
+        super(x,y);
         this.space_size = space_size;
-    }
-
-    public int getX(){
-        return position.getX();
-    }
-
-    public int getY(){
-        return position.getY();
-    }
-
-    public void setX(int x){
-        position.setX(x);
-    }
-
-    public void setY(int y){
-        position.setY(y);
     }
 
     private String getRectangleString(){
@@ -37,16 +22,15 @@ public class Platform {
 
     public void moveLeft() {
         if (position.getX() > 0) {
-            position.setX(position.getX() - 1);
+            position.getLeft();
         }
     }
 
     public void moveRight() {
         if (position.getX() < (75 - space_size)) {
-            position.setX(position.getX() + 1);
+            position.getRight();
         }
     }
-
 
 
     public void draw(TextGraphics graphics) throws IOException {
