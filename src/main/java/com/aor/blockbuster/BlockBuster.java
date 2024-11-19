@@ -1,6 +1,6 @@
 package com.aor.blockbuster;
 
-import com.aor.blockbuster.model.Game;
+import com.aor.blockbuster.model.game.Game;
 
 import java.io.IOException;
 
