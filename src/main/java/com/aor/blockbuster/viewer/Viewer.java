@@ -10,6 +10,9 @@ public abstract class Viewer<T>{
     protected Viewer(T model) {
         this.model = model;
     }
+    public T getModel() {
+        return model;
+    }
 
     public void draw(Screen screen) throws IOException {
         screen.clear();
