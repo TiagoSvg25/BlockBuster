@@ -16,8 +16,8 @@ public class Platform extends Element{
         this.space_size = space_size;
     }
 
-    private String getRectangleString(){
-        return " ".repeat(space_size);
+    public int getSpace_size() {
+        return space_size;
     }
 
     public void moveLeft() {
@@ -33,10 +33,6 @@ public class Platform extends Element{
     }
 
 
-    public void draw(TextGraphics graphics) throws IOException {
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#D6DEE2"));
-        graphics.putString(position.getX(),position.getY(), getRectangleString());
-    }
 
 }
 
