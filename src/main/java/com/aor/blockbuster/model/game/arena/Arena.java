@@ -1,6 +1,7 @@
 package com.aor.blockbuster.model.game.arena;
 
 import com.aor.blockbuster.model.game.elements.Block;
+import com.aor.blockbuster.model.game.elements.NormalBlock;
 import com.aor.blockbuster.model.game.elements.Platform;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -29,9 +30,9 @@ public class Arena{
         for(int i = 0; i < blocks_size_y; i++) {
             int b_x = 0;
             for (int j = 0; j < blocks_size_x; j++) {
-                Block block = new Block(b_x, b_y);
+                //Block block = new NormalBlock(b_x, b_y);
                 b_x += 11;
-                blocks.add(block);
+                //blocks.add(block);
             }
             b_y+=3;
         }

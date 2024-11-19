@@ -1,6 +1,6 @@
 package com.aor.blockbuster.viewer;
 
-import com.aor.blockbuster.model.Arena;
+import com.aor.blockbuster.model.game.arena.Arena;
 import com.googlecode.lanterna.screen.Screen;
 
 public class ArenaViewer extends Viewer<Arena>{

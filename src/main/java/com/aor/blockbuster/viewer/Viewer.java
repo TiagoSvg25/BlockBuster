@@ -16,6 +16,7 @@ public abstract class Viewer<T>{
         drawModel(model, screen);
         screen.refresh();
     }
+
     public abstract void drawModel(T model, Screen screen);
 
 }

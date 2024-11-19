@@ -1,14 +1,13 @@
 package com.aor.blockbuster.viewer;
 
-import com.aor.blockbuster.model.Block;
+import com.aor.blockbuster.model.game.elements.Block;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
 import javax.lang.model.element.Element;
 
-public class BlockViewer implements ElementViewer{
-    @Override
+public class BlockViewer{
     public void draw(Block block, Screen screen) {
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setBackgroundColor(textColor);
