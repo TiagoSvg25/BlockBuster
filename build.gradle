@@ -4,7 +4,7 @@ plugins {
 }
 
 application {
-    mainClass.set("BlockBuster")
+    mainClass.set("Application")
 }
 
 group = 'com.t07g02.blockbuster'
