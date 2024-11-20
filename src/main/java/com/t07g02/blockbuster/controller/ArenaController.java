@@ -1,10 +1,10 @@
 package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.model.game.arena.Arena;
+import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
 
-public class ArenaController extends Controller{
+public class ArenaController extends Controller<Arena>{
     private BallController ballController;
     private PlatformController platformController;
 

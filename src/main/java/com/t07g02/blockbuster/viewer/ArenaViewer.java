@@ -1,6 +1,6 @@
 package com.t07g02.blockbuster.viewer;
 
-import com.t07g02.blockbuster.model.game.arena.Arena;
+import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Element;
 import com.googlecode.lanterna.screen.Screen;
 

@@ -2,7 +2,7 @@ package com.t07g02.blockbuster;
 
 import com.t07g02.blockbuster.States.ArenaState;
 import com.t07g02.blockbuster.States.State;
-import com.t07g02.blockbuster.model.game.arena.Arena;
+import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyType;

@@ -1,4 +1,4 @@
-package com.t07g02.blockbuster.model.game.arena;
+package com.t07g02.blockbuster.model.game;
 
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Element;
