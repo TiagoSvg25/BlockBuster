@@ -2,7 +2,7 @@ package com.t07g02.blockbuster.States;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
-import com.t07g02.blockbuster.BlockBuster;
+import com.t07g02.blockbuster.Game;
 import com.t07g02.blockbuster.controller.Controller;
 import com.t07g02.blockbuster.viewer.Viewer;
 
@@ -32,12 +32,12 @@ public abstract class State<T>{
          return screen.readInput();
      }
 
-     public void step(BlockBuster blockBuster,Screen screen) throws IOException {
+     public void step(Game game, Screen screen) throws IOException {
           viewer.draw(screen);
           KeyStroke key = getNextAction(screen);
 
           if(key!=null){
-               controller.step(blockBuster, key);
+               controller.step(game, key);
           }
      }
 }
