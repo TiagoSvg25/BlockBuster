@@ -11,6 +11,6 @@ public class BallController extends Controller{
 
     @Override
     public void step(BlockBuster game, KeyStroke key) {
-        System.out.println("Step da bola");
+
     }
 }

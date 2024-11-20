@@ -17,8 +17,6 @@ public class ArenaController extends Controller{
 
     @Override
     public void step(BlockBuster game, KeyStroke key) {
-        if(key.getKeyType() == null)
-        System.out.println("Step da arena");
         ballController.step(game, null);
         platformController.step(game, key);
     }
