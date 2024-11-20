@@ -1,7 +1,7 @@
 package com.t07g02.blockbuster.controller;
 
 import com.googlecode.lanterna.input.KeyType;
-import com.t07g02.blockbuster.BlockBuster;
+import com.t07g02.blockbuster.Game;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.arena.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -12,7 +12,7 @@ public class PlatformController extends Controller<Arena>{
     }
 
     @Override
-    public void step(BlockBuster game, KeyStroke key) {
+    public void step(Game game, KeyStroke key) {
         if(key.getKeyType() == KeyType.ArrowLeft){
             Position nextPosition = getModel().getPlatform().getPosition().getLeft();
             if(nextPosition.getX() >= 0)

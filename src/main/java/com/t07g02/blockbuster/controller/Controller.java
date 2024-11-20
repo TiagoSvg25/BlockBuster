@@ -1,7 +1,7 @@
 package com.t07g02.blockbuster.controller;
 
 
-import com.t07g02.blockbuster.BlockBuster;
+import com.t07g02.blockbuster.Game;
 import com.googlecode.lanterna.input.KeyStroke;
 
 public abstract class Controller<T> {
@@ -15,5 +15,5 @@ public abstract class Controller<T> {
         return model;
     }
 
-    public abstract void step(BlockBuster game, KeyStroke key);
+    public abstract void step(Game game, KeyStroke key);
 }
