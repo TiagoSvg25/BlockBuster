@@ -10,9 +10,9 @@ import java.util.List;
 public class Arena{
     private int width;
     private int height;
-    private List<Element> blocks = new ArrayList<Element>();
-    Platform platform = new Platform(34, 40, 20);
-    Ball ball = new Ball(34, 30);
+    private List<Element> blocks;// = new ArrayList<Element>();
+    private Platform platform;// = new Platform(34, 40, 20);
+    private Ball ball; // = new Ball(34, 30);
 
 
     public Arena(int width, int height){
@@ -52,5 +52,17 @@ public class Arena{
 
     public int getHeight() {
         return height;
+    }
+
+    public void setBlocks(List<Element> blocks) {
+        this.blocks = blocks;
+    }
+
+    public void setPlatform(Platform platform) {
+        this.platform = platform;
+    }
+
+    public void setBall(Ball ball) {
+        this.ball = ball;
     }
 }

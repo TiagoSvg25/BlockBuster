@@ -10,6 +10,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.t07g02.blockbuster.model.game.ArenaBuilder;
 
 import java.io.IOException;
 
@@ -19,11 +20,11 @@ public class Game {
     private State state;
 
     Arena arena = new Arena(75,45);
-
+    ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
 
     private Game(){
         try {
-            state = new ArenaState(arena);
+            state = new ArenaState(arenaBuilder.getArena());
             TerminalSize terminalSize = new TerminalSize(75,45 );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
