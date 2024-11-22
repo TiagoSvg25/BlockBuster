@@ -46,9 +46,16 @@ Além disso, a velocidade da bola aumenta gradualmente, tornando o jogo mais des
 
 ## Padrões de Design Implementados
 
-O projeto utiliza vários padrões de design para garantir organização e escalabilidade:
+O projeto utiliza vários padrões de design para melhorar a organização, o funcionamento e uma melhor flexibilidade do nosso software:
 
-- **MVC (Model-View-Controller)**: separa a lógica do jogo em componentes distintos.
+**MVC (Model-View-Controller)**
+Arquitetura que facilita na estruturação do nosso software. Esta resulta na separação do nosso código em três componentes essenciais:
+
+- Model: contêm as definições e implementações das classes que definem o nosso jogo, como a classe "Arena", "Bola" ou "Plataforma".
+- View: contêm o software que permite a visualização dos componentes do nosso jogo.
+- Controller: contêm as mecânicas dos componentes do jogo
+
+**Design Patterns**
 - **Game Loop**: controla o fluxo principal do jogo.
 - **Singleton**: garante que a classe principal `BlockBuster` tenha apenas uma instância.
 - **State Pattern**: altera o comportamento de objetos conforme mudanças no estado interno.
