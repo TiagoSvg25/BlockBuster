@@ -33,37 +33,37 @@ class PositionTest {
     @Test
     public void PositionGetLeft(){
         Position n = new Position(10,10);
-        n.getLeft();
+        Position pos = n.getLeft();
         Position expected = new Position(9,10);
 
-        Assertions.assertEquals(expected, n);
+        Assertions.assertEquals(expected, pos);
     }
 
     @Test
     public void PositionGetRight(){
         Position n = new Position(10,10);
-        n.getLeft();
+        Position pos = n.getRight();
         Position expected = new Position(11,10);
 
-        Assertions.assertEquals(expected, n);
+        Assertions.assertEquals(expected, pos);
     }
 
     @Test
     public void PositionGetUp(){
         Position n = new Position(10,10);
-        n.getLeft();
+        Position pos = n.getUp();
         Position expected = new Position(10,9);
 
-        Assertions.assertEquals(expected, n);
+        Assertions.assertEquals(expected, pos);
     }
 
     @Test
     public void PositionGetDown(){
         Position n = new Position(10,10);
-        n.getLeft();
+        Position pos = n.getDown();
         Position expected = new Position(10,11);
 
-        Assertions.assertEquals(expected, n);
+        Assertions.assertEquals(expected, pos);
     }
 
 }

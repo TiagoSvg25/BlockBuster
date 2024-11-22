@@ -1,10 +1,7 @@
-<<<<<<< HEAD:src/main/java/com/t07g02/blockbuster/model/game/elements/Ball.java
 package com.t07g02.blockbuster.model.game.elements;
-=======
-package com.aor.blockbuster.model.game.elements;
->>>>>>> testing:src/main/java/com/aor/blockbuster/model/game/elements/Ball.java
 
-public class Ball extends Element{
+
+public class Ball extends Element {
     private int velocity_x;
     private int velocity_y;
     public Ball(int pos_x,int pos_y){
