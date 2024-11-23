@@ -44,21 +44,45 @@ Além disso, a velocidade da bola aumenta gradualmente, tornando o jogo mais des
 
 ---
 
-## Padrões de Design Implementados
+``## Padrões de Design Implementados
 
 O projeto utiliza vários padrões de design para melhorar a organização, o funcionamento e uma melhor flexibilidade do nosso software:
 
 **MVC (Model-View-Controller)**
-Arquitetura que facilita na estruturação do nosso software. Esta resulta na separação do nosso código em três componentes essenciais:
 
-- Model: contêm as definições e implementações das classes que definem o nosso jogo, como a classe "Arena", "Bola" ou "Plataforma".
-- View: contêm o software que permite a visualização dos componentes do nosso jogo.
-- Controller: contêm as mecânicas dos componentes do jogo
+A arquitetura MVC facilita a estruturação do nosso software. Esta resulta na separação do nosso código em três componentes essenciais:
+
+- **Model**: é responsável pela lógica do jogo,isto é, pela implementação das classes e métodos que influenciam o comportamento e estado dos elmentos do jogo.
+
+- **View**: é responsável pela apresentação dos elementos visuais do jogo. Utilizando a biblioteca Lanterna, atualizamos os elementos visuais
+consoante as alterações no comportamento dos objetos resultante das mecânicas implementadas pelo **Model** e **Controller**.
+consoante alterações de estado que resulta da lógica do jogo e mecânicas.
+
+- **Controller**: é responsável por receber o input do utilizador e implementa as ações dos jogadores em mecânicas que alteram o estado dos objetos presentes no
+Model,e, consequentemente alteram o View.
+
+Este modo de organização permite-nos ter uma maior flexibilidade, maior controlo e maior clareza do nosso códig
 
 **Design Patterns**
-- **Game Loop**: controla o fluxo principal do jogo.
-- **Singleton**: garante que a classe principal `BlockBuster` tenha apenas uma instância.
-- **State Pattern**: altera o comportamento de objetos conforme mudanças no estado interno.
-- **Factory Method Pattern**: 
+- **Game Loop**: Controla o fluxo principal do jogo. 
+Durante cada ciclo, este padrão processa as entradas do usuário, 
+atualiza o estado do jogo e os elementos visuais, além de modificar o comportamento dos objetos no Model. 
+Isso garante uma execução contínua e sincronizada das ações do jogo.
+
+- **Singleton**: garante que o jogo `BlockBuster` apenas seja criado uma vez. 
+Este design garante que não haja a possibilidade de ser criado múltiplas instâncias de `BlockBuster` 
+ao longo da estruturação do código.
+
+- **State Pattern**: Este design permite que um objeto altere seu comportamento quando seu estado interno muda. 
+No nosso código, este padrão facilita a criação de estados como `ArenaState`, 
+deste modo não há necessidade de modificar o código principal.
+Com a prsença de estados ocorre uma transição suave entre diferentes estados, 
+e permite que nós possamos alterar de uma forma mais flexivel o comportamento dos objetos.
+
+
+- **Factory Method Pattern**: Este design permite definir uma interface de criação de objetos, e deixa que as subclasses definam qual classe especifica chamar.
+No contexto do jogo, a interface é a classe `State`.A classe `ArenaState` utiliza o Factory Method para decidir qual implementação 
+específica de Arena será criada, promovendo flexibilidade na construção de diferentes tipos de arenas.
+
 
 ---
