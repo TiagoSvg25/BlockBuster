@@ -21,19 +21,6 @@ public class Arena{
         this.height = height;
     }
 
-//    private void createBlocks(){
-//
-//        int b_y = 0;
-//        for(int i = 0; i < blocks_size_y; i++) {
-//            int b_x = 0;
-//            for (int j = 0; j < blocks_size_x; j++) {
-//                //Block block = new NormalBlock(b_x, b_y);
-//                b_x += 11;
-//                //blocks.add(block);
-//            }
-//            b_y+=3;
-//        }
-//    }
 
     public List<Block> getBlocks(){
         return blocks;

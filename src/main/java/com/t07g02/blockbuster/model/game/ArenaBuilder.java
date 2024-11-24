@@ -1,6 +1,7 @@
 package com.t07g02.blockbuster.model.game;
 
 import com.t07g02.blockbuster.model.game.elements.*;
+import com.t07g02.blockbuster.viewer.NormalBlockViewer;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -21,34 +22,41 @@ public class ArenaBuilder {
         int b_y = 0;
         Random random = new Random();
         ArrayList<Block> blocks = new ArrayList<>();
-        for(int i = 0; i < arena.getWidth()%blockWidth; i++) {
-            int b_x = 0;
-            for (int j = 0; j < blockRows; j++) {
-                int randomIndex = random.nextInt(blockNames.size()); // Generate a random index
-                switch (blockNames.get(randomIndex)){
+        ArrayList<String> blockNamesCopy = new ArrayList<>(blockNames); // Create a copy of blockNames
+
+        for (int j = 0; j < blockRows; j++) {
+            int b_x = 0; // Reset x-coordinate for each row
+            for (int i = 0; i < arena.getWidth() / blockWidth; i++) {
+                if (blockNamesCopy.isEmpty()) {
+                    blockNamesCopy = new ArrayList<>(blockNames); // Replenish the list if empty
+                }
+
+                int randomIndex = random.nextInt(blockNamesCopy.size());
+                switch (blockNamesCopy.get(randomIndex)) {
                     case "normal":
-                        blocks.add(new NormalBlock(b_x,b_y));
+                        Block block = new NormalBlock(b_x, b_y);
+                        blocks.add(block);
                         break;
                     case "hard":
-                        blocks.add(new HardBlock(b_x,b_y));
+                        blocks.add(new HardBlock(b_x, b_y));
                         break;
                     case "explosive":
-                        blocks.add(new ExplosiveBlock(b_x,b_y));
+                        blocks.add(new ExplosiveBlock(b_x, b_y));
                         break;
                     case "horizontal":
-                        blocks.add(new HorizontalBlock(b_x,b_y));
+                        blocks.add(new HorizontalBlock(b_x, b_y));
                         break;
                     case "fire":
-                        blocks.add(new FireBlock(b_x,b_y));
+                        blocks.add(new FireBlock(b_x, b_y));
                         break;
                     case "life":
-                        blocks.add(new LifeBlock(b_x,b_y));
+                        blocks.add(new LifeBlock(b_x, b_y));
                         break;
                 }
-                blockNames.remove(randomIndex);
+                blockNamesCopy.remove(randomIndex); // Remove used block name
                 b_x += blockWidth;
             }
-            b_y+=blockHeight;
+            b_y += blockHeight;
         }
         return blocks;
     }

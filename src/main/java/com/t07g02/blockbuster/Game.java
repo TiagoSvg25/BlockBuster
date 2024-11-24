@@ -19,13 +19,14 @@ public class Game {
     private Screen screen;
     private State state;
 
-    Arena arena = new Arena(75,45);
-    ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
+    Arena arena = new Arena(77,45);
 
     private Game(){
         try {
+            ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
+            arenaBuilder.createArena();
             state = new ArenaState(arenaBuilder.getArena());
-            TerminalSize terminalSize = new TerminalSize(75,45 );
+            TerminalSize terminalSize = new TerminalSize(arena.getWidth(),arena.getHeight() );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
             Terminal terminal = terminalFactory.createTerminal();

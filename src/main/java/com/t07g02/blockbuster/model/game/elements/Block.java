@@ -9,8 +9,6 @@ public abstract class Block extends Element {
     private boolean destroyed;
     protected BlockViewer blockViewer;
 
-    public abstract void setBlockViewer();
-
     public Block(int x, int y) {
         super(x, y);
         this.destroyed = false;
