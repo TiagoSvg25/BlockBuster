@@ -29,6 +29,7 @@ O jogo começa com um menu inicial que oferece as seguintes opções:
   - **Limites laterais e superior**: a trajetória é refletida perpendicularmente.
   - **Blocos**: o bloco é destruído e a sua trajetória também é refletida.
   - **Plataforma**: o ângulo resultante depende da zona de impacto.
+
     <img src="src/main/resources/ball%20direction.png" alt="drawing" width="300" style="background-color:white;"/>
 
 
