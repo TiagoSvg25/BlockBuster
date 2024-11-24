@@ -27,7 +27,6 @@ public class ArenaViewer extends Viewer<Arena>{
         }
     }
     private void drawSingleElement(Screen screen, Element element, ElementViewer viewer){
-        System.out.println("tentou desenhar a arena");
         viewer.draw(element,screen);
     }
 }

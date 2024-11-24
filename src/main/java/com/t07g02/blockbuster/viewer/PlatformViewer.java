@@ -11,7 +11,6 @@ public class PlatformViewer extends ElementViewer{
     //}
     @Override
     public void draw(Element platform, Screen screen) {
-        System.out.println("tentou desenhar a plataforma");
         TextGraphics graphics = screen.newTextGraphics();
         graphics.setBackgroundColor(TextColor.Factory.fromString("#D6DEE2"));
         graphics.putString(platform.getPosition().getX(),platform.getPosition().getY(), " ".repeat(20)); // tá errado
