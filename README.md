@@ -85,7 +85,7 @@ e permite que nós possamos alterar de uma forma mais flexivel o comportamento d
 
 
 - **Factory Method Pattern**: Este design permite definir uma interface de criação de objetos e deixa que as subclasses definam qual classe específica chamar.
-No contexto do jogo, a interface é a classe `State`. A classe `ArenaState` utiliza o Factory Method para decidir qual implementação 
+No contexto do jogo, a classe `ArenaState` utiliza o Factory Method para decidir qual implementação 
 específica de Arena será criada, promovendo flexibilidade na construção de diferentes tipos de arenas.
 
 
