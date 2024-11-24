@@ -12,7 +12,6 @@ public class ArenaController extends Controller<Arena>{
         super(model);
         this.ballController = new BallController(model);
         this.platformController = new PlatformController(model);
-
     }
 
     @Override

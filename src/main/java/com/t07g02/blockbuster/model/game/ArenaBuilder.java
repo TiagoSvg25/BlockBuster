@@ -17,10 +17,10 @@ public class ArenaBuilder {
         return arena;
     }
 
-    private ArrayList<Element> buildBlocks(int blockWidth, int blockHeight, int blockRows, ArrayList<String> blockNames) {
+    private ArrayList<Block> buildBlocks(int blockWidth, int blockHeight, int blockRows, ArrayList<String> blockNames) {
         int b_y = 0;
         Random random = new Random();
-        ArrayList<Element> blocks = new ArrayList<>();
+        ArrayList<Block> blocks = new ArrayList<>();
         for(int i = 0; i < arena.getWidth()%blockWidth; i++) {
             int b_x = 0;
             for (int j = 0; j < blockRows; j++) {
@@ -53,7 +53,7 @@ public class ArenaBuilder {
         return blocks;
     }
     public void createArena() {
-        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","hard","hard","hard","hard","horizontal","life","explosive","fire"))));
+        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal"))));//,"hard","hard","hard","hard","horizontal","life","explosive","fire"))));
         arena.setBall(new Ball(34, 30));
         arena.setPlatform(new Platform(34, 40, 20));
     }

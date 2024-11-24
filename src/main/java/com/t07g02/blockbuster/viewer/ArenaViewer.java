@@ -1,6 +1,7 @@
 package com.t07g02.blockbuster.viewer;
 
 import com.t07g02.blockbuster.model.game.Arena;
+import com.t07g02.blockbuster.model.game.elements.Block;
 import com.t07g02.blockbuster.model.game.elements.Element;
 import com.googlecode.lanterna.screen.Screen;
 
@@ -14,16 +15,13 @@ public class ArenaViewer extends Viewer<Arena>{
 
     @Override
     public void drawModel(Arena model, Screen screen) {
-
-        //List<Element> blocksList = getModel().getBlocks();
-
-        //drawMultipleElements(screen, blocksList, new BlockViewer());
+        drawMultipleBlocks(screen, getModel().getBlocks());
         drawSingleElement(screen, getModel().getBall(), new BallViewer());
         drawSingleElement(screen, getModel().getPlatform(), new PlatformViewer());
     }
-    private void drawMultipleElements(Screen screen, List<Element> elements, ElementViewer viewer){
-        for(Element element : elements){
-            viewer.draw(element, screen);
+    private void drawMultipleBlocks(Screen screen, List<Block> blocks){
+        for(Block block : blocks){
+            block.getBlockViewer().draw(block, screen);
         }
     }
     private void drawSingleElement(Screen screen, Element element, ElementViewer viewer){
