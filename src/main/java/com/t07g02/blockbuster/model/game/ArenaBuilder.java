@@ -53,7 +53,7 @@ public class ArenaBuilder {
         return blocks;
     }
     public void createArena() {
-        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","hard","hard","hard","hard","horizontal","life","explosive","fire"))));
+        // TO DO   arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","hard","hard","hard","hard","horizontal","life","explosive","fire"))));
         arena.setBall(new Ball(34, 30));
         arena.setPlatform(new Platform(34, 40, 20));
     }

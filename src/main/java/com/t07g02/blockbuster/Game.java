@@ -24,6 +24,7 @@ public class Game {
 
     private Game(){
         try {
+            arenaBuilder.createArena();
             state = new ArenaState(arenaBuilder.getArena());
             TerminalSize terminalSize = new TerminalSize(75,45 );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
