@@ -35,7 +35,7 @@ public abstract class State<T>{
      public void step(Game game, Screen screen) throws IOException {
           viewer.draw(screen);
           KeyStroke key = getNextAction(screen);
-
+ 
           if(key!=null){
                controller.step(game, key);
           }

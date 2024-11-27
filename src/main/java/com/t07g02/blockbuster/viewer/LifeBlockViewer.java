@@ -12,8 +12,8 @@ public class LifeBlockViewer extends BlockViewer{
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.setForegroundColor(TextColor.Factory.fromString("#FF0000"));
 
-        graphics.putString(block.getPosition().getX(), block.getPosition().getY(), "|         |");
+        graphics.putString(block.getPosition().getX(), block.getPosition().getY(),        "|‾‾‾‾‾‾‾‾‾|");
         graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 1, "|    +    |");
-        graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 2, "|_________|");
+        graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 2, "|̲̲̲̲̲̲̲̲̲|");
     }
 }

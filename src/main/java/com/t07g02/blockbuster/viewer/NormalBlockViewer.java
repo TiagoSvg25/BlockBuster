@@ -24,8 +24,8 @@ public class NormalBlockViewer extends BlockViewer{
         graphics.setBackgroundColor(color);
         graphics.setForegroundColor(TextColor.Factory.fromString("#000000"));
 
-        graphics.putString(block.getPosition().getX(), block.getPosition().getY(), "|         |");
+        graphics.putString(block.getPosition().getX(), block.getPosition().getY(), "|‾‾‾‾‾‾‾‾‾|");
         graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 1, "|         |");
-        graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 2, "|_________|");
+        graphics.putString(block.getPosition().getX(), block.getPosition().getY() + 2, "|̲̲̲̲̲̲̲̲̲|");
     }
 }
