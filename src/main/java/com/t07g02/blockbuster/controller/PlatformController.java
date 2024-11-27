@@ -13,15 +13,18 @@ public class PlatformController extends Controller<Arena>{
 
     @Override
     public void step(Game game, KeyStroke key) {
-        if(key.getKeyType() == KeyType.ArrowLeft){
-            Position nextPosition = getModel().getPlatform().getPosition().getLeft();
-            if(nextPosition.getX() >= 0)
-                getModel().getPlatform().setPosition(nextPosition);
-        }
-        if(key.getKeyType() == KeyType.ArrowRight){
-            Position nextPosition = getModel().getPlatform().getPosition().getRight();
-            if(nextPosition.getX()+getModel().getPlatform().getSpace_size() <= getModel().getWidth())
-                getModel().getPlatform().setPosition(nextPosition);
+        if (key.getKeyType() != null) {
+
+            if (key.getKeyType() == KeyType.ArrowLeft) {
+                Position nextPosition = getModel().getPlatform().getPosition().getLeft();
+                if (nextPosition.getX() >= 0)
+                    getModel().getPlatform().setPosition(nextPosition);
+            }
+            if (key.getKeyType() == KeyType.ArrowRight) {
+                Position nextPosition = getModel().getPlatform().getPosition().getRight();
+                if (nextPosition.getX() + getModel().getPlatform().getSpace_size() <= getModel().getWidth())
+                    getModel().getPlatform().setPosition(nextPosition);
+            }
         }
     }
 }

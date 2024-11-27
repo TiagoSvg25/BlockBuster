@@ -17,8 +17,10 @@ public class ArenaController extends Controller<Arena>{
 
     @Override
     public void step(Game game, KeyStroke key) {
-
-        ballController.step(game, null);
-        platformController.step(game, key);
+        if (key == null) ballController.step(game, null);
+        else {
+            ballController.step(game,null);
+            platformController.step(game, key);
+        }
     }
 }

@@ -52,6 +52,7 @@ public class Game {
     public void run() throws IOException{
         while(true) {
             state.step(this, screen);
+            if (state.getNextAction(screen) == null) continue;
             if (state.getNextAction(screen).getKeyType()==KeyType.EOF) break;
         }
     }
