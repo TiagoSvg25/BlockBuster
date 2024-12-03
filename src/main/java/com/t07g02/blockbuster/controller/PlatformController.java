@@ -22,9 +22,11 @@ public class PlatformController extends Controller<Arena>{
             }
             if (key.getKeyType() == KeyType.ArrowRight) {
                 Position nextPosition = getModel().getPlatform().getPosition().getRight();
-                if (nextPosition.getX() + getModel().getPlatform().getSpace_size() <= getModel().getWidth())
+                if (nextPosition.getX()  + getModel().getPlatform().getSpace_size() <= getModel().getWidth())
                     getModel().getPlatform().setPosition(nextPosition);
+
             }
+
         }
     }
 }

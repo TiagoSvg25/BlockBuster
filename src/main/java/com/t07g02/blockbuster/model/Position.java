@@ -5,10 +5,11 @@ import java.util.Objects;
 public class Position {
     private int x;
     private int y;
-
+    private int speed;
     public Position(int x, int y){
         this.x = x;
         this.y = y;
+        this.speed = 1;
     }
 
     public int getX(){
@@ -28,11 +29,11 @@ public class Position {
     }
 
     public Position getLeft() {
-        return new Position(x - 1, y);
+        return new Position(x - 3, y);
     }
 
     public Position getRight() {
-        return new Position(x + 1, y);
+        return new Position(x + 3, y);
     }
 
     public Position getUp() {
@@ -43,6 +44,13 @@ public class Position {
         return new Position(x, y + 1);
     }
 
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
 
     @Override
     public boolean equals(Object o) {

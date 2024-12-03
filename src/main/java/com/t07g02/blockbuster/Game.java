@@ -1,5 +1,6 @@
 package com.t07g02.blockbuster;
 
+import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.States.ArenaState;
 import com.t07g02.blockbuster.States.State;
 import com.t07g02.blockbuster.model.game.Arena;
@@ -49,11 +50,13 @@ public class Game {
 
 
 
-    public void run() throws IOException{
+    public void run() throws IOException, InterruptedException {
         while(true) {
             state.step(this, screen);
-            if (state.getNextAction(screen) == null) continue;
-            if (state.getNextAction(screen).getKeyType()==KeyType.EOF) break;
+            Thread.sleep(17);// Perform a game step
+            KeyStroke keyStroke = state.getNextAction(screen); // Get the next key input
+            if (keyStroke == null) continue; // Skip if no input
+            if (keyStroke.getKeyType() == KeyType.EOF) break;
         }
     }
 

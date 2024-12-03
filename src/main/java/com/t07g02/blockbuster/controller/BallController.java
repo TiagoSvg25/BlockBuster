@@ -13,7 +13,7 @@ public class BallController extends Controller<Arena>{
     @Override
 
     public void step(Game game, KeyStroke key) {
-        System.out.println("Tebntou o movimento da bola");
+
         if (getModel().getBall().getPosition().getX() == 0){
             getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
         }
