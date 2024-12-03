@@ -4,9 +4,11 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t07g02.blockbuster.Game;
 import com.t07g02.blockbuster.States.ArenaState;
+import com.t07g02.blockbuster.States.MenuInstructionsState;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.ArenaBuilder;
 import com.t07g02.blockbuster.model.menu.Menu;
+import com.t07g02.blockbuster.model.menu.MenuInstructions;
 
 
 public class MenuController extends Controller<Menu> {
@@ -36,10 +38,9 @@ public class MenuController extends Controller<Menu> {
                     game.setState(new ArenaState(arena));
                 }
 
-                /*if(getModel().isSelectedInstrucoes()) {
-
-                }*/
-
+                if(getModel().isSelectedInstrucoes()) {
+                    game.setState(new MenuInstructionsState(new MenuInstructions()));
+                }
                 break;
 
             case KeyType.EOF:
