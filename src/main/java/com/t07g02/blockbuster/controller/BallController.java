@@ -5,7 +5,7 @@ import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
 
-public class BallController extends Controller<Arena>{
+public class BallController extends Controller<Arena> {
     public BallController(Arena model) {
         super(model);
     }
@@ -13,23 +13,38 @@ public class BallController extends Controller<Arena>{
     @Override
 
     public void step(Game game, KeyStroke key) {
+        boundsCollision();
+        platformCollision();
+        getModel().getBall().setPosition(new Position(
+                getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(), getModel().getBall().getPosition().getY()));
+        getModel().getBall().setPosition(new Position(
+                getModel().getBall().getPosition().getX(), getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
+    }
 
-        if (getModel().getBall().getPosition().getX() == 0){
-            getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
-        }
-        if (getModel().getBall().getPosition().getX() == getModel().getWidth()){
-            getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
-        }
-        if (getModel().getBall().getPosition().getY() == 0){
+    private void platformCollision() {
+        Position ball_pos = getModel().getBall().getPosition();
+        Position plat_pos = getModel().getPlatform().getPosition();
+        int plat_size = getModel().getPlatform().getSpace_size();
+
+        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() >= plat_pos.getX() && ball_pos.getX() < plat_pos.getX() + plat_size){
             getModel().getBall().setVelocity_y(-getModel().getBall().getVelocity_y());
         }
-        if (getModel().getBall().getPosition().getY() == getModel().getHeight()){
+    }
+
+
+    private void boundsCollision() {
+        if (getModel().getBall().getPosition().getX() == 0) {
+            getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
+        }
+        if (getModel().getBall().getPosition().getX() == getModel().getWidth()) {
+            getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
+        }
+        if (getModel().getBall().getPosition().getY() == 0) {
             getModel().getBall().setVelocity_y(-getModel().getBall().getVelocity_y());
         }
-        getModel().getBall().setPosition(new Position(
-                getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(),getModel().getBall().getPosition().getY()));
-        getModel().getBall().setPosition(new Position(
-                getModel().getBall().getPosition().getX(),getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
+        if (getModel().getBall().getPosition().getY() == getModel().getHeight()) {
+            getModel().getBall().setVelocity_y(-getModel().getBall().getVelocity_y());
+        }
     }
 
 }
