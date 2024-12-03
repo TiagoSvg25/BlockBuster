@@ -1,6 +1,7 @@
 package com.t07g02.blockbuster;
 
 import com.t07g02.blockbuster.States.ArenaState;
+import com.t07g02.blockbuster.States.MenuState;
 import com.t07g02.blockbuster.States.State;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.TerminalPosition;
@@ -11,6 +12,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.t07g02.blockbuster.model.game.ArenaBuilder;
+import com.t07g02.blockbuster.model.menu.Menu;
 
 import java.io.IOException;
 
@@ -19,13 +21,9 @@ public class Game {
     private Screen screen;
     private State state;
 
-    Arena arena = new Arena(75,45);
-    ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
-
     private Game(){
         try {
-            arenaBuilder.createArena();
-            state = new ArenaState(arenaBuilder.getArena());
+            state = new MenuState(new Menu());
             TerminalSize terminalSize = new TerminalSize(75,45 );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
@@ -45,15 +43,20 @@ public class Game {
               game = new Game();
           }
            return game;
-       }
+    }
 
+
+    public void setState(State state) {
+        this.state = state;
+    }
 
 
     public void run() throws IOException{
-        while(true) {
+        while(this.state != null) {
             state.step(this, screen);
-            if (state.getNextAction(screen).getKeyType()==KeyType.EOF) break;
         }
+
+        screen.close();
     }
 
 }
