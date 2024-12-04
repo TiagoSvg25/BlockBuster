@@ -12,7 +12,7 @@ public class BallController extends Controller<Arena> {
     public BallController(Arena model) {
         super(model);
         timing = 0;
-        speed = 30;
+        speed = 15;
     }
 
     @Override
@@ -38,13 +38,25 @@ public class BallController extends Controller<Arena> {
         int div = plat_size / 4;
 
         if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() >= plat_pos.getX() && ball_pos.getX() <= plat_pos.getX() + div){
-            if (ball.getVelocity_x() > 0) ball.setVelocity_x(ball.getVelocity_x());
-            ball.setVelocity_y((-ball.getVelocity_y()));
+            ball.setVelocity_x(-4);
+            ball.setVelocity_y((-1));
+        }
+        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() > (plat_pos.getX() + div) && ball_pos.getX() <= plat_pos.getX() + 2*div){
+            ball.setVelocity_x(-1);
+            ball.setVelocity_y(-1);
+        }
+        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() > (plat_pos.getX() + 2*div) && ball_pos.getX() <= plat_pos.getX() + 3*div){
+            ball.setVelocity_x(1);
+            ball.setVelocity_y(-1);
+        }
+        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() > (plat_pos.getX() + 3*div) && ball_pos.getX() <= plat_pos.getX() + plat_size){
+            ball.setVelocity_x(4);
+            ball.setVelocity_y(-1);
         }
 
-        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() > (plat_pos.getX() + plat_size - div) && ball_pos.getX() <= plat_pos.getX() + plat_size){
-            if (ball.getVelocity_x() < 0) ball.setVelocity_x(-ball.getVelocity_x());
-            ball.setVelocity_y((-ball.getVelocity_y()));
+        if (ball_pos.getY() == plat_pos.getY() && ball_pos.getX() > (plat_pos.getX() + 3*div) && ball_pos.getX() <= plat_pos.getX() + plat_size){
+            ball.setVelocity_x(4);
+            ball.setVelocity_y(-1);
         }
 
     }
