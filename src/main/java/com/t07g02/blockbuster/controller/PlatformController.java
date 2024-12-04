@@ -12,7 +12,7 @@ public class PlatformController extends Controller<Arena>{
     }
 
     @Override
-    public void step(Game game, KeyStroke key) {
+    public void step(Game game, KeyStroke key, long time) {
         if (key.getKeyType() != null) {
 
             if (key.getKeyType() == KeyType.ArrowLeft) {

@@ -6,21 +6,27 @@ import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
 
 public class BallController extends Controller<Arena> {
+    private long timing;
+    private int speed;
     public BallController(Arena model) {
         super(model);
+        timing = 0;
+        speed = 30;
     }
 
     @Override
 
-    public void step(Game game, KeyStroke key) {
-        boundsCollision();
-        platformCollision();
-        getModel().getBall().setPosition(new Position(
-                getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(), getModel().getBall().getPosition().getY()));
-        getModel().getBall().setPosition(new Position(
-                getModel().getBall().getPosition().getX(), getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
+    public void step(Game game, KeyStroke key, long time) {
+        if (time - timing >= speed * getModel().getBall().getVelocity_mod()) {
+            boundsCollision();
+            platformCollision();
+            getModel().getBall().setPosition(new Position(
+                    getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(), getModel().getBall().getPosition().getY()));
+            getModel().getBall().setPosition(new Position(
+                    getModel().getBall().getPosition().getX(), getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
+            timing = time;
+        }
     }
-
     private void platformCollision() {
         Position ball_pos = getModel().getBall().getPosition();
         Position plat_pos = getModel().getPlatform().getPosition();

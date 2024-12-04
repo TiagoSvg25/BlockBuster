@@ -17,6 +17,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Game {
+
     private static Game game;
     private Screen screen;
     private State state;
@@ -55,10 +56,10 @@ public class Game {
 
         try {
             while (true) {
-                long startTime = System.currentTimeMillis(); // Capture the start time
+                long time = System.currentTimeMillis(); // Capture the start time
 
                 // Step the state (draw and process inputs)
-                state.step(this, screen);
+                state.step(this, screen, time);
 
                 // Handle key inputs
                 KeyStroke keyStroke = state.getNextAction(screen);
@@ -69,7 +70,7 @@ public class Game {
                 }
 
                 // Calculate elapsed time and adjust to maintain frame rate
-                long elapsedTime = System.currentTimeMillis() - startTime;
+                long elapsedTime = System.currentTimeMillis() - time;
                 if (elapsedTime < frameTime) {
                     Thread.sleep(frameTime - elapsedTime); // Sleep for the remaining frame time
                 }
@@ -84,5 +85,4 @@ public class Game {
             }
         }
     }
-
 }
