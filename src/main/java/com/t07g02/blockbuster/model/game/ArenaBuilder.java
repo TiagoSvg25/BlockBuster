@@ -1,9 +1,7 @@
 package com.t07g02.blockbuster.model.game;
 
 import com.t07g02.blockbuster.model.game.elements.*;
-import com.t07g02.blockbuster.viewer.NormalBlockViewer;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
@@ -42,14 +40,13 @@ public class ArenaBuilder {
                         case "horizontal":
                             blocks.add(new HorizontalBlock(b_x, b_y));
                             break;
-                        case "fire":
-                            blocks.add(new FireBlock(b_x, b_y));
+                        case "power":
+                            blocks.add(new PowerBlock(b_x, b_y));
                             break;
                         case "life":
                             blocks.add(new LifeBlock(b_x, b_y));
                             break;
-                        default:
-                            break;
+
                     }
 
                     blockNamesCopy.remove(randomIndex); // Remove used block name
@@ -63,7 +60,7 @@ public class ArenaBuilder {
         return blocks;
     }
     public void createArena() {
-        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("life","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","normal","normal","normal"))));//,"hard","hard","hard","hard","horizontal","life","explosive","fire"))));
+        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("life","normal","normal","normal", "normal","normal", "normal", "normal", "power","hard","explosive","normal","normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","horizontal","normal","normal"))));//,"hard","hard","hard","hard","horizontal","life","explosive","fire"))));
         arena.setBall(new Ball(34, 30));
         arena.setPlatform(new Platform(34, 40, 20));
     }
