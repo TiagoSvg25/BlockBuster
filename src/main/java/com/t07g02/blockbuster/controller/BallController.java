@@ -1,10 +1,12 @@
 package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
+import com.t07g02.blockbuster.States.MenuLoserState;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.model.game.elements.Ball;
+import com.t07g02.blockbuster.model.menu.MenuLoser;
 
 public class BallController extends Controller<Arena> {
     private long timing;
@@ -20,7 +22,7 @@ public class BallController extends Controller<Arena> {
 
     public void step(Game game, KeyStroke key, long time) {
         if (time - timing >= speed * getModel().getBall().getVelocity_mod()) {
-            boundsCollision();
+            boundsCollision(game);
             platformCollision();
             getModel().getBall().setPosition(new Position(
                     getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(), getModel().getBall().getPosition().getY()));
@@ -62,7 +64,10 @@ public class BallController extends Controller<Arena> {
     }
 
 
-    private void boundsCollision() {
+    private void boundsCollision(Game game) {
+        if (getModel().getBall().getPosition().getY() >= getModel().getHeight()) {
+            game.setState(new MenuLoserState(new MenuLoser()));
+        }
         if (getModel().getBall().getPosition().getX() > 0) {
             getModel().getBall().setVelocity_x(-getModel().getBall().getVelocity_x());
         }
@@ -75,6 +80,7 @@ public class BallController extends Controller<Arena> {
         if (getModel().getBall().getPosition().getY() < getModel().getHeight()) {
             getModel().getBall().setVelocity_y(-getModel().getBall().getVelocity_y());
         }
+
     }
 
 }

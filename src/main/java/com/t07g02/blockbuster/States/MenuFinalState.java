@@ -12,14 +12,14 @@ public class MenuFinalState extends State<Menu>{
         super(model);
     }
 
-    @Override
-    public Viewer<Menu> getViewer() {
-        return new MenuFinalViewer((MenuFinal) getModel());
-    }
 
     @Override
     public Controller<Menu> getController() {
-        return new MenuFinalController((MenuFinal) getModel());
+        return null;
     }
 
+    @Override
+    public Viewer<Menu> getViewer() {
+        return null;
+    }
 }

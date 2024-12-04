@@ -25,11 +25,10 @@ public class ArenaController extends Controller<Arena>{
         else {
             ballController.step(game, null, time);
             platformController.step(game, key, time);
+
             switch (key.getKeyType()) {
                 case KeyType.Escape:
-                    MenuPause menuPause = new MenuPause();
                     MenuPauseController.setPausedState(getModel());
-                    //MenuPauseController pauseController = new MenuPauseController(menuPause);
                     game.setState(new MenuPauseState(new MenuPause()));
                     break;
 
