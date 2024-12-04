@@ -16,11 +16,12 @@ public class ArenaController extends Controller<Arena>{
     }
 
     @Override
-    public void step(Game game, KeyStroke key) {
-        if (key == null) ballController.step(game, null);
+    public void step(Game game, KeyStroke key, long time) {
+        if (key == null) ballController.step(game, null, time);
         else {
-            ballController.step(game,null);
-            platformController.step(game, key);
+
+            ballController.step(game,null, time);
+            platformController.step(game, key, time);
         }
     }
 }

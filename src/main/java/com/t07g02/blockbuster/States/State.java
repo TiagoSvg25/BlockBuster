@@ -33,9 +33,9 @@ public abstract class State<T>{
          return screen.pollInput();
      }
 
-     public void step(Game game, Screen screen) throws IOException {
+     public void step(Game game, Screen screen, long time) throws IOException {
           viewer.draw(screen);
-          controller.step(game, getNextAction(screen));
+          controller.step(game, getNextAction(screen),time);
 
      }
 }
