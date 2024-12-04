@@ -1,7 +1,6 @@
 package com.t07g02.blockbuster;
 
-import com.t07g02.blockbuster.States.ArenaState;
-import com.t07g02.blockbuster.States.MenuState;
+import com.t07g02.blockbuster.States.MenuInitialState;
 import com.t07g02.blockbuster.States.State;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.TerminalPosition;
@@ -13,15 +12,10 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.t07g02.blockbuster.States.ArenaState;
-import com.t07g02.blockbuster.States.State;
-import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.ArenaBuilder;
-import com.t07g02.blockbuster.model.menu.Menu;
+import com.t07g02.blockbuster.model.menu.MenuInitial;
 
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
 
 public class Game {
 
@@ -35,7 +29,7 @@ public class Game {
 
     private Game() {
         try {
-            state = new MenuState(new Menu());
+            state = new MenuInitialState(new MenuInitial());
             TerminalSize terminalSize = new TerminalSize(75,45 );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
@@ -76,6 +70,7 @@ public class Game {
                 // Step the state (draw and process inputs)
                 state.step(this, screen, time);
 
+                if (state==null) {break;}
                 // Handle key inputs
                 KeyStroke keyStroke = state.getNextAction(screen);
                 if (keyStroke != null) {

@@ -5,30 +5,24 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.t07g02.blockbuster.model.menu.Menu;
 
-
-public class MenuViewer extends Viewer<Menu> {
-    public MenuViewer(Menu model) {
+public abstract class MenuViewer extends Viewer<Menu>{
+    protected MenuViewer(Menu model) {
         super(model);
     }
 
-    @Override
     public void drawModel(Menu model, Screen screen) {
         TextGraphics graphics = screen.newTextGraphics();
 
         drawTitle(graphics);
         drawMenuEntries(graphics, model);
-
     }
 
-    private void drawTitle(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
-        graphics.putString(5, 5, "BlockBuster");
-    }
+    protected abstract void drawTitle(TextGraphics graphics);
 
-    private void drawMenuEntries(TextGraphics graphics, Menu model) {
+    protected void drawMenuEntries(TextGraphics graphics, Menu model) {
         for (int i = 0; i < model.getNumberEntries(); i++) {
             String color = model.isSelected(i) ? "#FFD700" : "#FFFFFF";
-            drawSingleEntry(graphics, 5, 7 + i, model.getEntry(i), color);
+            drawSingleEntry(graphics, model.entriesPosition.getX(), model.entriesPosition.getY() + i, model.getEntry(i), color);
         }
     }
 
@@ -36,4 +30,5 @@ public class MenuViewer extends Viewer<Menu> {
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.putString(x, y, text);
     }
+
 }

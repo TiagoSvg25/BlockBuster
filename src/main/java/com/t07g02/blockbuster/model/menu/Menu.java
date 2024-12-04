@@ -1,15 +1,14 @@
 package com.t07g02.blockbuster.model.menu;
 
-import java.util.Arrays;
+import com.t07g02.blockbuster.model.Position;
+
 import java.util.List;
 
-public class Menu {
-    private final List<String> entries;
-    private int currentEntry = 0;
-
-    public Menu() {
-        this.entries = Arrays.asList("Jogar", "Instruções", "Sair");
-    }
+public abstract class Menu {
+    protected List<String> entries;
+    protected int currentEntry = 0;
+    public Position titlePosition;
+    public Position entriesPosition;
 
     public void nextEntry() {
         currentEntry++;
@@ -23,27 +22,19 @@ public class Menu {
             currentEntry = this.entries.size() - 1;
     }
 
-    public String getEntry(int i) {
-        return entries.get(i);
-    }
-
     public boolean isSelected(int i) {
-        return currentEntry == i;
-    }
-
-    public boolean isSelectedSair() {
-        return isSelected(2);
-    }
-
-    public boolean isSelectedInstrucoes() {
-        return isSelected(1);
-    }
-
-    public boolean isSelectedJogar() {
-        return isSelected(0);
+        return i == currentEntry;
     }
 
     public int getNumberEntries() {
         return this.entries.size();
+    }
+
+    public String getEntry(int i) {
+        return entries.get(i);
+    }
+
+    public int getCurrentEntry(){
+        return currentEntry;
     }
 }

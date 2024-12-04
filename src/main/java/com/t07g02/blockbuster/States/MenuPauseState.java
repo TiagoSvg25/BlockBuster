@@ -1,23 +1,24 @@
 package com.t07g02.blockbuster.States;
 
 import com.t07g02.blockbuster.controller.Controller;
-import com.t07g02.blockbuster.controller.MenuPauseController;
+import com.t07g02.blockbuster.controller.menu.MenuPauseController;
+import com.t07g02.blockbuster.model.menu.Menu;
 import com.t07g02.blockbuster.model.menu.MenuPause;
 import com.t07g02.blockbuster.viewer.MenuPauseViewer;
 import com.t07g02.blockbuster.viewer.Viewer;
 
-public class MenuPauseState extends State<MenuPause>{
+public class MenuPauseState extends State<Menu>{
     public MenuPauseState(MenuPause model) {
         super(model);
     }
 
     @Override
-    public Viewer<MenuPause> getViewer() {
-        return new MenuPauseViewer(getModel());
+    public Viewer<Menu> getViewer() {
+        return new MenuPauseViewer((MenuPause) getModel());
     }
 
     @Override
-    public Controller<MenuPause> getController() {
-        return new MenuPauseController(getModel());
+    public Controller<Menu> getController() {
+        return new MenuPauseController((MenuPause) getModel());
     }
 }
