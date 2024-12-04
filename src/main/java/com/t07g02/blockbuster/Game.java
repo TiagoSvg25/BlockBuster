@@ -66,16 +66,6 @@ public class Game {
         this.state = state;
     }
 
-/*
-    public void run() throws IOException{
-        while(this.state != null) {
-            state.step(this, screen);
-        }
-
-        screen.close();
->>>>>>> feature_menu
-    }*/
-
     public void run() {
         final int targetFrameRate = 60; // Target 60 FPS
         final long frameTime = 1000 / targetFrameRate; // Milliseconds per frame

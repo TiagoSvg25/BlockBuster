@@ -7,7 +7,7 @@ public class Ball extends Element {
     private double velocity_mod;
     public Ball(int pos_x,int pos_y){
         super(pos_x,pos_y);
-        velocity_x = 1;
+        velocity_x = 0;
         velocity_y = 1;
     }
 
