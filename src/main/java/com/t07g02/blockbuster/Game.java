@@ -1,5 +1,11 @@
 package com.t07g02.blockbuster;
 
+import com.t07g02.blockbuster.States.ArenaState;
+import com.t07g02.blockbuster.States.MenuState;
+import com.t07g02.blockbuster.States.State;
+import com.t07g02.blockbuster.model.game.Arena;
+import com.googlecode.lanterna.TerminalPosition;
+
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -11,6 +17,7 @@ import com.t07g02.blockbuster.States.ArenaState;
 import com.t07g02.blockbuster.States.State;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.ArenaBuilder;
+import com.t07g02.blockbuster.model.menu.Menu;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -22,21 +29,22 @@ public class Game {
     private Screen screen;
     private State state;
 
-    private final Set<KeyType> pressedKeys = new HashSet<>(); // Armazena teclas pressionadas
 
     Arena arena = new Arena(75, 45);
     ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
 
     private Game() {
         try {
-            arenaBuilder.createArena();
-            state = new ArenaState(arenaBuilder.getArena());
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(new TerminalSize(75, 45));
+            state = new MenuState(new Menu());
+            TerminalSize terminalSize = new TerminalSize(75,45 );
+            TerminalPosition terminalPosition = new TerminalPosition(10,10);
+            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
             Terminal terminal = terminalFactory.createTerminal();
             screen = new TerminalScreen(terminal);
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -47,7 +55,26 @@ public class Game {
               game = new Game();
           }
            return game;
+
     }
+
+    public State getState() {
+        return state;
+    }
+
+    public void setState(State state) {
+        this.state = state;
+    }
+
+/*
+    public void run() throws IOException{
+        while(this.state != null) {
+            state.step(this, screen);
+        }
+
+        screen.close();
+>>>>>>> feature_menu
+    }*/
 
     public void run() {
         final int targetFrameRate = 60; // Target 60 FPS
