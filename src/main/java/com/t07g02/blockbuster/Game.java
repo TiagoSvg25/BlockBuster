@@ -53,7 +53,7 @@ public class Game {
     public void run() throws IOException, InterruptedException {
         while(true) {
             state.step(this, screen);
-            Thread.sleep(15);// Perform a game step
+            Thread.sleep(30);// Perform a game step
             KeyStroke keyStroke = state.getNextAction(screen); // Get the next key input
             if (keyStroke == null) continue; // Skip if no input
             if (keyStroke.getKeyType() == KeyType.EOF) break;
