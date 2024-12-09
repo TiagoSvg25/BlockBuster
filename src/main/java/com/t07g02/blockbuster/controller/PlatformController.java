@@ -16,14 +16,22 @@ public class PlatformController extends Controller<Arena>{
         if (key.getKeyType() != null) {
 
             if (key.getKeyType() == KeyType.ArrowLeft) {
+                Position actualPosition = getModel().getPlatform().getPosition();
                 Position nextPosition = getModel().getPlatform().getPosition().getLeft();
                 if (nextPosition.getX() >= 0)
                     getModel().getPlatform().setPosition(nextPosition);
+                else{
+                    getModel().getPlatform().setPosition(new Position(0, actualPosition.getY()));
+                }
             }
             if (key.getKeyType() == KeyType.ArrowRight) {
+                Position actualPosition = getModel().getPlatform().getPosition();
                 Position nextPosition = getModel().getPlatform().getPosition().getRight();
                 if (nextPosition.getX()  + getModel().getPlatform().getSpace_size() <= getModel().getWidth())
                     getModel().getPlatform().setPosition(nextPosition);
+                else{
+                    getModel().getPlatform().setPosition(new Position(actualPosition.getX()+((getModel().getWidth()-actualPosition.getX())-getModel().getPlatform().getSpace_size()),actualPosition.getY()));
+                }
             }
         }
     }

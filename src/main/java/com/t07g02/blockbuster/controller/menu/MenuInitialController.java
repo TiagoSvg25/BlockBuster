@@ -35,7 +35,7 @@ public class MenuInitialController extends Controller<Menu> {
                     }
 
                     if (getModel().getCurrentEntry()==JOGAR) {
-                        Arena arena = new Arena(75, 45);
+                        Arena arena = new Arena(77, 45);
                         ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
                         arenaBuilder.createArena();
                         game.setState(new ArenaState(arena));

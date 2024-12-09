@@ -1,5 +1,6 @@
 package com.t07g02.blockbuster;
 
+import com.t07g02.blockbuster.States.ArenaState;
 import com.t07g02.blockbuster.States.MenuInitialState;
 import com.t07g02.blockbuster.States.State;
 import com.t07g02.blockbuster.model.game.Arena;
@@ -24,13 +25,15 @@ public class Game {
     private State state;
 
 
-    Arena arena = new Arena(75, 45);
+    Arena arena = new Arena(77, 45);
     ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
 
     private Game() {
         try {
             state = new MenuInitialState(new MenuInitial());
-            TerminalSize terminalSize = new TerminalSize(75,45 );
+            arenaBuilder.createArena();
+            state = new ArenaState(arenaBuilder.getArena());
+            TerminalSize terminalSize = new TerminalSize(arena.getWidth(),arena.getHeight() );
             TerminalPosition terminalPosition = new TerminalPosition(10,10);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
             Terminal terminal = terminalFactory.createTerminal();

@@ -15,20 +15,5 @@ public class Platform extends Element{
         return space_size;
     }
 
-    public void moveLeft() {
-        if (position.getX() > 0) {
-            position.getLeft();
-        }
-    }
-
-
-    public void moveRight() {
-        if (position.getX() < (75 - space_size)) {
-            position.getRight();
-        }
-    }
-
-
-
 }
 

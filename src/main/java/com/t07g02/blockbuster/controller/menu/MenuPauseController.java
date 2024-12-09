@@ -40,7 +40,7 @@ public class MenuPauseController extends Controller<Menu> {
                     }
 
                     if (getModel().getCurrentEntry()==RECOMECAR) {
-                        Arena arena = new Arena(75, 45);
+                        Arena arena = new Arena(77, 45);
                         ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
                         arenaBuilder.createArena();
                         game.setState(new ArenaState(arena));
