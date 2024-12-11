@@ -9,6 +9,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.model.menu.MenuPause;
 
 public class ArenaController extends Controller<Arena>{
+    private GameplayController gameplayController;
     private BallController ballController;
     private PlatformController platformController;
 
@@ -16,13 +17,20 @@ public class ArenaController extends Controller<Arena>{
         super(model);
         this.ballController = new BallController(model);
         this.platformController = new PlatformController(model);
+        this.gameplayController = new GameplayController(model);
     }
 
     @Override
     public void step(Game game, KeyStroke key, long time) {
-        if (key == null) ballController.step(game, null, time);
+
+        if (key == null){
+            ballController.step(game, null, time);
+            gameplayController.step(game,null,time);
+
+        }
         else {
             ballController.step(game, null, time);
+            gameplayController.step(game,null,time);
             platformController.step(game, key, time);
 
             switch (key.getKeyType()) {

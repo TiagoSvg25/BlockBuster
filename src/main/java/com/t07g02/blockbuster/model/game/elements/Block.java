@@ -1,9 +1,7 @@
 package com.t07g02.blockbuster.model.game.elements;
 
 
-import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.viewer.BlockViewer;
-import com.t07g02.blockbuster.viewer.Viewer;
 
 public abstract class Block extends Element {
     private boolean destroyed;
@@ -18,11 +16,6 @@ public abstract class Block extends Element {
         return blockViewer;
     }
 
-    public void hit() {
-        this.destroyed = true;
-    }
 
-    public boolean isDestroyed() {
-        return destroyed;
-    }
+    public abstract boolean isdestroyed();
 }

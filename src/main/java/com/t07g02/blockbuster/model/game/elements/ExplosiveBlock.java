@@ -8,4 +8,9 @@ public class ExplosiveBlock extends Block{
         super(x,y);
         blockViewer = new ExplosiveBlockViewer();
     }
+
+    @Override
+    public boolean isdestroyed() {
+        return true;
+    }
 }

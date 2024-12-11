@@ -7,4 +7,9 @@ public class PowerBlock extends Block{
         super(x,y);
         blockViewer = new PowerBlockViewer();
     }
+
+    @Override
+    public boolean isdestroyed() {
+        return true;
+    }
 }

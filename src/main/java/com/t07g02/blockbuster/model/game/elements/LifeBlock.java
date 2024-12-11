@@ -9,4 +9,9 @@ public class LifeBlock extends Block{
         super(x,y);
         blockViewer = new LifeBlockViewer();
     }
+
+    @Override
+    public boolean isdestroyed() {
+        return true;
+    }
 }

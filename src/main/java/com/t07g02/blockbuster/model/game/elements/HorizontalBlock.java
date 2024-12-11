@@ -7,4 +7,9 @@ public class HorizontalBlock extends Block{
         super(x,y);
         blockViewer = new HorizontalBlockViewer();
     }
+
+    @Override
+    public boolean isdestroyed() {
+        return true;
+    }
 }

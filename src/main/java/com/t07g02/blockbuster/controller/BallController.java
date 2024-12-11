@@ -6,9 +6,13 @@ import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.model.game.elements.Ball;
+import com.t07g02.blockbuster.model.game.elements.Block;
+import com.t07g02.blockbuster.model.game.elements.Element;
 import com.t07g02.blockbuster.model.menu.MenuLoser;
 
 public class BallController extends Controller<Arena> {
+    private final int VERTICAL = 0;
+    private final int HORIZONTAL = 1;
     private long timing;
     private int speed;
     public BallController(Arena model) {
@@ -25,13 +29,14 @@ public class BallController extends Controller<Arena> {
             boundsCollision(game);
             platformCollision();
             getModel().getBall().setPosition(new Position(
-                    getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(), getModel().getBall().getPosition().getY()));
-            getModel().getBall().setPosition(new Position(
-                    getModel().getBall().getPosition().getX(), getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
+                    getModel().getBall().getPosition().getX() + getModel().getBall().getVelocity_x(),
+                    getModel().getBall().getPosition().getY() + getModel().getBall().getVelocity_y()));
             timing = time;
         }
 
     }
+
+
     private void platformCollision() {
         Ball ball = getModel().getBall();
         Position ball_pos = ball.getPosition();
@@ -62,6 +67,7 @@ public class BallController extends Controller<Arena> {
         }
 
     }
+
 
 
     private void boundsCollision(Game game) {
