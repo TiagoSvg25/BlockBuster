@@ -26,7 +26,7 @@ public abstract class MenuViewer extends Viewer<Menu>{
         }
     }
 
-    private void drawSingleEntry(TextGraphics graphics, int x, int y, String text, String color) {
+    protected void drawSingleEntry(TextGraphics graphics, int x, int y, String text, String color) {
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.putString(x, y, text);
     }
