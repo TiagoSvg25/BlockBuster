@@ -18,7 +18,7 @@ public class BallController extends Controller<Arena> {
     public BallController(Arena model) {
         super(model);
         timing = 0;
-        speed = 15;
+        speed = 21;
     }
 
     @Override

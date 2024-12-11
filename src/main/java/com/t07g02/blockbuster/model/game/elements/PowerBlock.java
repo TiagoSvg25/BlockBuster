@@ -9,7 +9,14 @@ public class PowerBlock extends Block{
     }
 
     @Override
-    public boolean isdestroyed() {
-        return true;
+
+    public String destroy() {
+        destroyed = true;
+        return "power";
+    }
+
+    @Override
+    public boolean isDestroyed() {
+        return destroyed;
     }
 }

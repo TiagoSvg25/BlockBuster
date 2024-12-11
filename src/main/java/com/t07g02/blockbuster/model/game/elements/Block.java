@@ -3,8 +3,9 @@ package com.t07g02.blockbuster.model.game.elements;
 
 import com.t07g02.blockbuster.viewer.BlockViewer;
 
-public abstract class Block extends Element {
-    private boolean destroyed;
+public abstract class Block extends Element implements Destroyable{
+    protected int sizex = 11, sizey = 3;
+    protected boolean destroyed;
     protected BlockViewer blockViewer;
 
     public Block(int x, int y) {
@@ -12,10 +13,17 @@ public abstract class Block extends Element {
         this.destroyed = false;
     }
 
+    public int getSizeX() {
+        return sizex;
+    }
+
+    public int getSizeY() {
+        return sizey;
+    }
+
     public BlockViewer getBlockViewer() {
         return blockViewer;
     }
 
 
-    public abstract boolean isdestroyed();
 }

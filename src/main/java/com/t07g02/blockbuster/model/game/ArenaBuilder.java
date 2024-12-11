@@ -37,8 +37,8 @@ public class ArenaBuilder {
                         case "explosive":
                             blocks.add(new ExplosiveBlock(b_x, b_y));
                             break;
-                        case "horizontal":
-                            blocks.add(new HorizontalBlock(b_x, b_y));
+                        case "vertical":
+                            blocks.add(new VerticalBlock(b_x, b_y));
                             break;
                         case "power":
                             blocks.add(new PowerBlock(b_x, b_y));
@@ -60,7 +60,7 @@ public class ArenaBuilder {
         return blocks;
     }
     public void createArena() {
-        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("life","normal","normal","normal", "normal","normal", "normal", "normal", "power","hard","explosive","normal","normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","horizontal","normal","normal"))));//,"hard","hard","hard","hard","horizontal","life","explosive","fire"))));
+        arena.setBlocks(buildBlocks(11,3, 4, new ArrayList<>(Arrays.asList("life","normal","normal","normal", "normal","normal", "normal", "normal", "power","hard","explosive","normal","normal","normal","normal","normal", "normal", "normal", "normal", "normal", "normal","normal","normal","normal","normal","vertical","normal","normal"))));//,"hard","hard","hard","hard","horizontal","life","explosive","fire"))));
         arena.setBall(new Ball(getArena().getWidth()/2, 30));
         int platSize = 20;
         arena.setPlatform(new Platform(getArena().getWidth()/2-platSize/2, 40, platSize));

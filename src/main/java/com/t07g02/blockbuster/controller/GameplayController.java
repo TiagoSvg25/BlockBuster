@@ -15,12 +15,12 @@ public class GameplayController extends Controller<Arena>{
     public GameplayController(Arena model) {
         super(model);
         timing = 0;
-        speed = 15;
+        speed = 21;
     }
 
     @Override
     public void step(Game game, KeyStroke key, long time) {
-        if (time - timing >= speed * getModel().getBall().getVelocity_mod()) {
+        if (time - timing >= speed){
             blocksCollision();
             timing = time;
         }
@@ -30,21 +30,51 @@ public class GameplayController extends Controller<Arena>{
     private void blocksCollision() {
         Position posBall = getModel().getBall().getPosition();
         Ball ball = getModel().getBall();
+        Block destroyedBlock = null;
         for (Block block : getModel().getBlocks()){
-            Position posBlock = block.getPosition();
-            int inversion = checkCollision(posBall,posBlock);
-            System.out.println(inversion);
-            switch (inversion){
-                case VERTICAL:
-                    ball.setVelocity_y(-ball.getVelocity_y());
-                    break;
-                case HORIZONTAL:
-                    ball.setVelocity_x(-ball.getVelocity_x());
-                    break;
-                default:
-                    break;
+            if(block.isDestroyed()){
+                destroyedBlock = block;
+            }
+            else{
+                Position posBlock = block.getPosition();
+                int inversion = checkCollision(posBall,posBlock);
+                if(inversion != -1){
+                    String blockType = block.destroy();
+                    switch (inversion) {
+                        case VERTICAL:
+                            System.out.println("Vertical");
+                            ball.setVelocity_y(-ball.getVelocity_y());
+                            break;
+                        case HORIZONTAL:
+                            System.out.println("Horizontal");
+                            ball.setVelocity_x(-ball.getVelocity_x());
+                            break;
+                    }
+                    switch (blockType){
+                        case "vertical":
+                            for(Block block1 : getModel().getBlocks()){
+                                if(block1.getPosition().getX() == block.getPosition().getX()){
+                                    block1.destroy();
+                                }
+                            }
+                        case "explosive":
+                            for(Block block1 : getModel().getBlocks()){
+                                Position posBlock1 = block1.getPosition();
+                                if(posBlock1.getY() == posBlock.getY() && (posBlock1.getX() == posBlock.getX()-block.getSizeX() || posBlock1.getX() == posBlock.getX() + block.getSizeX())){
+                                    block1.destroy();
+                                }
+                                if(posBlock1.getX() == posBlock.getX() && (posBlock1.getY() == posBlock.getY()-block.getSizeY() || posBlock1.getY() == posBlock.getY() + block.getSizeY())){
+                                    block1.destroy();
+                                }
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
             }
         }
+        getModel().getBlocks().remove(destroyedBlock);
     }
 
     private int checkCollision(Position posBall, Position posBlock) {

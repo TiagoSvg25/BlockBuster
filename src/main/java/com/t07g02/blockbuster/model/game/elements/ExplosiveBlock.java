@@ -10,7 +10,13 @@ public class ExplosiveBlock extends Block{
     }
 
     @Override
-    public boolean isdestroyed() {
-        return true;
+    public String destroy() {
+        destroyed = true;
+        return "explosive";
+    }
+
+    @Override
+    public boolean isDestroyed() {
+        return destroyed;
     }
 }

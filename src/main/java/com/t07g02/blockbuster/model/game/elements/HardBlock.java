@@ -13,12 +13,17 @@ public class HardBlock extends Block{
     }
 
     @Override
-    public boolean isdestroyed() {
-        if (hits == 1) return true;
-        else{
-            hits += 1;
-            return false;
+    public String destroy() {
+        if(hits>0){
+            destroyed = true;
         }
+        else hits++;
+        return "hard";
+    }
+
+    @Override
+    public boolean isDestroyed() {
+        return destroyed;
     }
 
 
