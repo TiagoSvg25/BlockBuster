@@ -8,7 +8,7 @@ import java.util.List;
 public class MenuPause extends Menu {
 
     public MenuPause() {
-        this.entries = Arrays.asList("Continuar", "Recomeçar", "Sair");
+        this.entries = Arrays.asList("Continuar", "Recomeçar", "Menu Inicial");
         titlePosition = new Position(5,5);
         entriesPosition = new Position(5,7);
     }
