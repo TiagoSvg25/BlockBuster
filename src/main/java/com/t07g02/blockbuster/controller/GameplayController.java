@@ -2,10 +2,12 @@ package com.t07g02.blockbuster.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.Game;
+import com.t07g02.blockbuster.States.MenuWinnerState;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Block;
+import com.t07g02.blockbuster.model.menu.MenuWinner;
 
 public class GameplayController extends Controller<Arena>{
     private final int VERTICAL = 0;
@@ -23,6 +25,11 @@ public class GameplayController extends Controller<Arena>{
         if (time - timing >= speed){
             blocksCollision();
             timing = time;
+        }
+
+
+        if (getModel().getBlocks().isEmpty()) {
+            game.setState(new MenuWinnerState(new MenuWinner()));
         }
 
     }
