@@ -14,12 +14,12 @@ public class GameplayController extends Controller<Arena>{
     private final int HORIZONTAL = 1;
     private int speed;
     private long timing;
+
     public GameplayController(Arena model) {
         super(model);
         timing = 0;
         speed = 21;
     }
-
     @Override
     public void step(Game game, KeyStroke key, long time) {
         if (time - timing >= speed){
@@ -64,6 +64,7 @@ public class GameplayController extends Controller<Arena>{
                                     block1.destroy();
                                 }
                             }
+                            break;
                         case "explosive":
                             for(Block block1 : getModel().getBlocks()){
                                 Position posBlock1 = block1.getPosition();
@@ -75,6 +76,8 @@ public class GameplayController extends Controller<Arena>{
                                 }
                             }
                             break;
+                        case "life":
+                            getModel().setLifes(getModel().getLifes()+1);
                         default:
                             break;
                     }

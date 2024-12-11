@@ -14,10 +14,12 @@ public class Arena{
     private List<Block> blocks;// = new ArrayList<Element>();
     private Platform platform;// = new Platform(34, 40, 20);
     private Ball ball; // = new Ball(34, 30);
+    private int lifes;
 
     public Arena(int width, int height){
         this.width = width;
         this.height = height;
+        this.lifes = 2;
     }
 
 
@@ -51,5 +53,13 @@ public class Arena{
 
     public void setBall(Ball ball) {
         this.ball = ball;
+    }
+
+    public int getLifes() {
+        return lifes;
+    }
+
+    public void setLifes(int lifes) {
+        this.lifes = lifes;
     }
 }

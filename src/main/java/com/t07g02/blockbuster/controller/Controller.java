@@ -15,5 +15,11 @@ public abstract class Controller<T> {
         return model;
     }
 
+
+    public boolean isVisible() {
+        return true;
+    }
+
     public abstract void step(Game game, KeyStroke key, long time);
+
 }

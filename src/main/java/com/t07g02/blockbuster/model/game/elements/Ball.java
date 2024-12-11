@@ -5,10 +5,12 @@ public class Ball extends Element {
     private int velocity_x;
     private int velocity_y;
     private double velocity_mod;
+    private boolean newBall;
     public Ball(int pos_x,int pos_y){
         super(pos_x,pos_y);
         velocity_x = 0;
         velocity_y = 1;
+        newBall = true;
     }
 
     public int getVelocity_x() {
@@ -35,5 +37,13 @@ public class Ball extends Element {
 
     public void updateVelocity_mod() {
         this.velocity_mod = Math.sqrt(Math.pow(velocity_x, 2) + Math.pow(velocity_y, 2));;
+    }
+
+    public boolean isNewBall() {
+        return newBall;
+    }
+
+    public void setNewBall(boolean newBall) {
+        this.newBall = newBall;
     }
 }
