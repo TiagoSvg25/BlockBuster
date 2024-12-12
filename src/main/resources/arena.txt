@@ -1,0 +1,6 @@
+hard 1
+power 1
+life 1
+explosive 1
+vertical 1
+normal 23

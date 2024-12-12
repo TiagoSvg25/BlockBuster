@@ -1,0 +1,28 @@
+package com.t07g02.blockbuster.controller.BlockCollisions;
+
+import com.t07g02.blockbuster.model.game.Arena;
+import com.t07g02.blockbuster.model.game.elements.Block;
+
+import java.util.ArrayList;
+
+public class VerticalBlockCollision extends BlockCollision{
+
+
+    public VerticalBlockCollision(Arena model, Block block) {
+        super(model, block);
+    }
+
+    @Override
+    public void destroy() {
+        Block block0 = block;
+        model.getBlocks().remove(block);
+        for(BlockCollision blockCollision : model.getBlockCollisions()){
+
+            if(blockCollision.getBlock().getPosition()!=block0.getPosition()) {
+                if (blockCollision.getBlock().getPosition().getX() == block0.getPosition().getX()) {
+                    blockCollision.destroy();
+                }
+            }
+        }
+    }
+}

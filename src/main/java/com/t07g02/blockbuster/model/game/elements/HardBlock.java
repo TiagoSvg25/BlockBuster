@@ -11,20 +11,4 @@ public class HardBlock extends Block{
         this.hits = 0;
         blockViewer = new HardBlockViewer();
     }
-
-    @Override
-    public String destroy() {
-        if(hits>0){
-            destroyed = true;
-        }
-        else hits++;
-        return "hard";
-    }
-
-    @Override
-    public boolean isDestroyed() {
-        return destroyed;
-    }
-
-
 }

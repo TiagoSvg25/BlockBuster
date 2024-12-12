@@ -1,12 +1,14 @@
 package com.t07g02.blockbuster.model.game.elements;
 
 
+import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.viewer.BlockViewer;
 
-public abstract class Block extends Element implements Destroyable{
+public abstract class Block extends Element{
     protected int sizex = 11, sizey = 3;
     protected boolean destroyed;
     protected BlockViewer blockViewer;
+    protected int hits;
 
     public Block(int x, int y) {
         super(x, y);
@@ -26,4 +28,9 @@ public abstract class Block extends Element implements Destroyable{
     }
 
 
+    public int getHits(){return hits;};
+
+    public void setHits(int hits) {
+        this.hits = hits;
+    }
 }

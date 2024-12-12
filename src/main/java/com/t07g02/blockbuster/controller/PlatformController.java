@@ -13,24 +13,26 @@ public class PlatformController extends Controller<Arena>{
 
     @Override
     public void step(Game game, KeyStroke key, long time) {
+        int leftBound = getModel().getPosition().getX();
+        int rightBound = getModel().getPosition().getX()+getModel().getWidth();
         if (key.getKeyType() != null) {
 
             if (key.getKeyType() == KeyType.ArrowLeft) {
                 Position actualPosition = getModel().getPlatform().getPosition();
                 Position nextPosition = getModel().getPlatform().getPosition().getLeft();
-                if (nextPosition.getX() >= 0)
+                if (nextPosition.getX() >= leftBound)
                     getModel().getPlatform().setPosition(nextPosition);
                 else{
-                    getModel().getPlatform().setPosition(new Position(0, actualPosition.getY()));
+                    getModel().getPlatform().setPosition(new Position(leftBound, actualPosition.getY()));
                 }
             }
             if (key.getKeyType() == KeyType.ArrowRight) {
                 Position actualPosition = getModel().getPlatform().getPosition();
                 Position nextPosition = getModel().getPlatform().getPosition().getRight();
-                if (nextPosition.getX()  + getModel().getPlatform().getSpace_size() <= getModel().getWidth())
+                if (nextPosition.getX()  + getModel().getPlatform().getSpace_size() <= rightBound)
                     getModel().getPlatform().setPosition(nextPosition);
                 else{
-                    getModel().getPlatform().setPosition(new Position(actualPosition.getX()+((getModel().getWidth()-actualPosition.getX())-getModel().getPlatform().getSpace_size()),actualPosition.getY()));
+                    getModel().getPlatform().setPosition(new Position(actualPosition.getX()+((rightBound-actualPosition.getX())-getModel().getPlatform().getSpace_size()),actualPosition.getY()));
                 }
             }
         }

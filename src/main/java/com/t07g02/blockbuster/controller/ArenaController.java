@@ -35,7 +35,7 @@ public class ArenaController extends Controller<Arena>{
 
             switch (key.getKeyType()) {
                 case KeyType.Escape:
-                    MenuPauseController.setPausedState(getModel());
+                    MenuPauseController.setPausedState(getModel(), game);
                     game.setState(new MenuPauseState(new MenuPause()));
                     break;
 

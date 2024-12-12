@@ -9,16 +9,4 @@ public class VerticalBlock extends Block{
         super(x,y);
         blockViewer = new VerticalBlockViewer();
     }
-
-    @Override
-    public String destroy() {
-        destroyed = true;
-        return "vertical";
-    }
-
-    @Override
-    public boolean isDestroyed() {
-        return destroyed;
-    }
-
 }

@@ -12,6 +12,8 @@ import com.t07g02.blockbuster.model.menu.Menu;
 import com.t07g02.blockbuster.model.menu.MenuFinal;
 import com.t07g02.blockbuster.model.menu.MenuInitial;
 
+import java.io.IOException;
+
 
 public class MenuFinalController extends Controller<Menu> {
     public MenuFinalController(MenuFinal model) {
@@ -20,7 +22,7 @@ public class MenuFinalController extends Controller<Menu> {
     private final int MENUINICIAL = 1, RECOMECAR = 0;
 
     @Override
-    public void step(Game game, KeyStroke key, long time) {
+    public void step(Game game, KeyStroke key, long time) throws IOException {
         if (key != null){
             switch (key.getKeyType()) {
                 case KeyType.ArrowUp:
@@ -32,7 +34,7 @@ public class MenuFinalController extends Controller<Menu> {
                 case KeyType.Enter:
 
                     if (getModel().getCurrentEntry()==RECOMECAR) {
-                        Arena arena = new Arena(77, 45);
+                        Arena arena = new Arena(77, 45, 10,5);
                         ArenaBuilder arenaBuilder = new ArenaBuilder(arena);
                         arenaBuilder.createArena();
                         game.setState(new ArenaState(arena));

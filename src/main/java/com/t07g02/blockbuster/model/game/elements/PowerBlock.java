@@ -7,16 +7,4 @@ public class PowerBlock extends Block{
         super(x,y);
         blockViewer = new PowerBlockViewer();
     }
-
-    @Override
-
-    public String destroy() {
-        destroyed = true;
-        return "power";
-    }
-
-    @Override
-    public boolean isDestroyed() {
-        return destroyed;
-    }
 }

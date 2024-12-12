@@ -16,41 +16,48 @@ public class BallController extends Controller<Arena> {
     private int speed;
     private int graceTime;
     private long gracetimeStart;
-
+    private long powerTime;
+    private long powerTimeStart;
     public BallController(Arena model) {
         super(model);
         timing = 0;
-        gracetimeStart = System.currentTimeMillis(); // Start grace period immediately
-        ballVisible = false; // Start with the ball invisible
+        gracetimeStart = System.currentTimeMillis();
+        powerTimeStart = -1;
+        ballVisible = false;
         speed = 21;
-        graceTime = 1000; // Grace period duration in milliseconds
+        graceTime = 1000;
+        powerTime = 5000;
     }
 
     @Override
     public void step(Game game, KeyStroke key, long time) {
         Ball ball = getModel().getBall();
 
-        // If within the grace period, handle blinking and keep the ball stationary
+        if(ball.isPowerBall() && ball.isPowerBallFlag()){
+            powerTimeStart = System.currentTimeMillis();
+            ball.setPowerBallFlag(false);
+        }
+        if (powerTimeStart > 0 && (time - powerTimeStart >= powerTime)) {
+            powerTime = -1;
+            ball.setPowerBall(false);
+        }
+
         if (gracetimeStart > 0 && (time - gracetimeStart < graceTime)) {
-            ballVisible = (time - gracetimeStart) / 200 % 2 == 0; // Blink every 200ms
-            return; // Exit early during grace period
+            ball.setPosition(getModel().getPlatform().getPosition().getX()+getModel().getPlatform().getSpace_size()/2,ball.getPosition().getY());
+            ballVisible = (time - gracetimeStart) / 200 % 2 == 0;
+            return;
         }
 
-        // End the grace period if it's over
         if (gracetimeStart > 0 && (time - gracetimeStart >= graceTime)) {
-            gracetimeStart = -1; // Reset grace period
-            ballVisible = true; // Ensure the ball is visible after grace period
+            gracetimeStart = -1;
+            ballVisible = true;
         }
 
-        // Normal ball movement handling
-        if (time - timing >= speed * ball.getVelocity_mod() -  2 * (ball.getVelocity_mod())-1) {
+        if (time - timing >= speed * ball.getVelocity_mod() - 4 * (ball.getVelocity_mod())-1) {
             boundsCollision(game);
             platformCollision();
 
-            ball.setPosition(new Position(
-                    ball.getPosition().getX() + ball.getVelocity_x(),
-                    ball.getPosition().getY() + ball.getVelocity_y()));
-
+            ball.setPosition(new Position(ball.getPosition().getX() + ball.getVelocity_x(),ball.getPosition().getY() + ball.getVelocity_y()));
             timing = time;
         }
     }
@@ -82,30 +89,37 @@ public class BallController extends Controller<Arena> {
 
     private void boundsCollision(Game game) {
         Ball ball = getModel().getBall();
+        int ballX = ball.getPosition().getX()+ ball.getVelocity_x();
+        int ballY = ball.getPosition().getY()+ ball.getVelocity_y();
+        int leftBound = getModel().getPosition().getX();
+        int rightBound = getModel().getPosition().getX()+getModel().getWidth()-1;
+        int upperBound = getModel().getPosition().getY();
+        int lowerBound = getModel().getPosition().getY()+getModel().getHeight();
 
-        if (ball.getPosition().getY() >= getModel().getHeight()) {
+
+        if (ballY >= lowerBound) {
             getModel().setLifes(getModel().getLifes() - 1);
 
             if (getModel().getLifes() == 0) {
                 game.setState(new MenuLoserState(new MenuLoser()));
             } else {
-                // Create a new ball and start the grace period
-                getModel().setBall(new Ball(getModel().getWidth() / 2, 13));
-                gracetimeStart = System.currentTimeMillis(); // Start the grace period
-                ballVisible = false; // Ensure the ball starts invisible
+                getModel().setBall(new Ball(leftBound+getModel().getWidth()/2,  upperBound+ getModel().getHeight()-12));
+                gracetimeStart = System.currentTimeMillis();
+                ballVisible = false;
             }
         }
 
-        if (ball.getPosition().getX() > 0) {
+        if (ballX <= leftBound) {
+            ball.setPosition(leftBound-1, ball.getPosition().getY());
             ball.setVelocity_x(-ball.getVelocity_x());
         }
-        if (ball.getPosition().getX() < getModel().getWidth()) {
+        if (ballX >= rightBound) {
+            ball.setPosition(rightBound+1, ball.getPosition().getY());
             ball.setVelocity_x(-ball.getVelocity_x());
         }
-        if (ball.getPosition().getY() > 0) {
-            ball.setVelocity_y(-ball.getVelocity_y());
-        }
-        if (ball.getPosition().getY() < getModel().getHeight()) {
+
+        if (ballY <= upperBound-1) {
+            ball.setPosition(ball.getPosition().getX(), upperBound);
             ball.setVelocity_y(-ball.getVelocity_y());
         }
     }
