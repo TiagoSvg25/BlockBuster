@@ -9,8 +9,8 @@ public class MenuPause extends Menu {
 
     public MenuPause() {
         this.entries = Arrays.asList("Continuar", "Recomeçar", "Sair");
-        titlePosition = new Position(5,5);
-        entriesPosition = new Position(5,7);
+        titlePosition = new Position(23,5);
+        entriesPosition = new Position(32,20);
     }
 
 }

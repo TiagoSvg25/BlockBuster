@@ -12,13 +12,13 @@ public class MenuInstructionsViewer extends MenuViewer {
     }
 
     protected void drawTitle(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.putString(getModel().titlePosition.getX(), getModel().titlePosition.getY(), "Instruções do Jogo:");
 
         String[] instructions = {
                 "1. Utilize as setas do teclado para mover a plataforma.",
                 "2. Destrua os blocos e evite que a bola caia.",
-                "3. Aproveite os blocos especiais para ganhar vantagens e superar desafios!"
+                "3. Aproveite os blocos especiais para ganhar vantagens."
         };
 
         for (int i = 0; i < instructions.length; i++) {

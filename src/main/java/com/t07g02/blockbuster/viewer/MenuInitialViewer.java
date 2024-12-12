@@ -12,6 +12,7 @@ public class MenuInitialViewer extends MenuViewer {
         super(model);
     }
 
+    @Override
     protected void drawTitle(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
         drawAscii(graphics, getModel().titlePosition.getX()-5, getModel().titlePosition.getY());
