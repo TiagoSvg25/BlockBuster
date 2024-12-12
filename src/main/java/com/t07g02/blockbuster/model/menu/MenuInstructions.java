@@ -9,8 +9,8 @@ public class MenuInstructions extends Menu {
 
     public MenuInstructions() {
         this.entries = Arrays.asList("Voltar");
-        titlePosition = new Position(5,5);
-        entriesPosition = new Position(33,14);
+        titlePosition = new Position(10,5);
+        entriesPosition = new Position(35,14);
     }
 
 }

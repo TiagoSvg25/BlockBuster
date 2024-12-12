@@ -41,10 +41,11 @@ public class MenuInitialViewer extends MenuViewer {
 
     @Override
     protected void drawMenuEntries(TextGraphics graphics, Menu model) {
-        int x;
+        int x, y;
 
         for (int i = 0; i < model.getNumberEntries(); i++) {
             x = model.entriesPosition.getX();
+            y = model.entriesPosition.getY() + 3*i;
 
             switch (i) {
                 case 0:
@@ -57,10 +58,22 @@ public class MenuInitialViewer extends MenuViewer {
             }
 
             String color = model.isSelected(i) ? "#FFD700" : "#FFFFFF";
-            drawSingleEntry(graphics, x, model.entriesPosition.getY() + 2*i, model.getEntry(i), color);
+            String blockColor = "#FFD700";
+
+            drawSingleEntry(graphics, x, y, model.getEntry(i), color);
+
+
+            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
+            graphics.putString(30, y - 1, "╔══════════════╗");
+
+            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
+            graphics.putString(30, y, "║");
+            graphics.putString(45, y, "║");
+
+            graphics.setForegroundColor(TextColor.Factory.fromString(color));
+
+            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
+            graphics.putString(30, y + 1, "╚══════════════╝");
         }
     }
-
-
-
 }
