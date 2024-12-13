@@ -62,7 +62,9 @@ public class GameplayController extends Controller<Arena>{
 
         if (destroyedBlock != null) {
             destroyedBlock.destroy();
-            getModel().getBlockCollisions().remove(destroyedBlock);
+            if(destroyedBlock.isDestroyable()){
+                getModel().getBlockCollisions().remove(destroyedBlock);
+            }
         }
     }
 

@@ -13,6 +13,7 @@ public class ExplosiveBlockCollision extends BlockCollision{
 
     @Override
     public void destroy() {
+        destroyable = true;
         Block block0 = block;
         model.getBlocks().remove(block);
         ArrayList<BlockCollision> blocksToDestroy = new ArrayList<>();
@@ -31,7 +32,9 @@ public class ExplosiveBlockCollision extends BlockCollision{
         if(!blocksToDestroy.isEmpty()){
             for(BlockCollision blockCollision : blocksToDestroy){
                 blockCollision.destroy();
-                model.getBlockCollisions().remove(blockCollision);
+                if(blockCollision.isDestroyable()){
+                    model.getBlockCollisions().remove(blockCollision);
+                }
             }
         }
     }

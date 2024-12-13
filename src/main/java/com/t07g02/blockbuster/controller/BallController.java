@@ -53,7 +53,7 @@ public class BallController extends Controller<Arena> {
             ballVisible = true;
         }
 
-        if (time - timing >= speed * ball.getVelocity_mod() - 4 * (ball.getVelocity_mod())-1) {
+        if (time - timing >= speed * ball.getVelocity_mod() - 6 * (ball.getVelocity_mod())-1) {
             boundsCollision(game);
             platformCollision();
 
@@ -102,7 +102,8 @@ public class BallController extends Controller<Arena> {
 
             if (getModel().getLifes() == 0) {
                 game.setState(new MenuLoserState(new MenuLoser()));
-            } else {
+            }
+            else {
                 getModel().setBall(new Ball(leftBound+getModel().getWidth()/2,  upperBound+ getModel().getHeight()-12));
                 gracetimeStart = System.currentTimeMillis();
                 ballVisible = false;
@@ -110,7 +111,7 @@ public class BallController extends Controller<Arena> {
         }
 
         if (ballX <= leftBound) {
-            ball.setPosition(leftBound-1, ball.getPosition().getY());
+            ball.setPosition(leftBound, ball.getPosition().getY());
             ball.setVelocity_x(-ball.getVelocity_x());
         }
         if (ballX >= rightBound) {

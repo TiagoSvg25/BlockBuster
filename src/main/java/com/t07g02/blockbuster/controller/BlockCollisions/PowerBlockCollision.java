@@ -10,6 +10,7 @@ public class PowerBlockCollision extends BlockCollision{
 
     @Override
     public void destroy() {
+        destroyable = true;
         model.getBall().setPowerBall(true);
         model.getBlocks().remove(block);
     }

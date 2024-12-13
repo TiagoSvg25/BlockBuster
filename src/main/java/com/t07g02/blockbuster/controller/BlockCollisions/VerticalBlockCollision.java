@@ -14,13 +14,23 @@ public class VerticalBlockCollision extends BlockCollision{
 
     @Override
     public void destroy() {
+        destroyable = true;
         Block block0 = block;
         model.getBlocks().remove(block);
+        ArrayList<BlockCollision> blocksToDestroy = new ArrayList<>();
         for(BlockCollision blockCollision : model.getBlockCollisions()){
 
             if(blockCollision.getBlock().getPosition()!=block0.getPosition()) {
                 if (blockCollision.getBlock().getPosition().getX() == block0.getPosition().getX()) {
-                    blockCollision.destroy();
+                    blocksToDestroy.add(blockCollision);
+                }
+            }
+        }
+        if(!blocksToDestroy.isEmpty()){
+            for(BlockCollision blockCollision : blocksToDestroy){
+                blockCollision.destroy();
+                if(blockCollision.isDestroyable()){
+                    model.getBlockCollisions().remove(blockCollision);
                 }
             }
         }
