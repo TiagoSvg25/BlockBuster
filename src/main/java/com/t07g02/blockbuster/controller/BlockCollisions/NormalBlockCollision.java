@@ -15,6 +15,5 @@ public class NormalBlockCollision extends BlockCollision{
     @Override
     public void destroy() {
         destroyable = true;
-        model.getBlocks().remove(block);
     }
 }

@@ -29,12 +29,12 @@ public class ArenaBuilder {
         ArrayList<BlockCollision> blockCollisions = new ArrayList<>();
         ArrayList<String> blockNamesCopy;
         blockNamesCopy = new ArrayList<>(blockNames);
+        Block block;
         for (int j = 0; j < blockRows; j++) {
             int b_x = arena.getPosition().getX();
             for (int i = 0; i < arena.getWidth() / blockWidth; i++) {
                 if(!blockNamesCopy.isEmpty()) {
                     int randomIndex = random.nextInt(blockNamesCopy.size());
-                    Block block;
                     switch (blockNamesCopy.get(randomIndex)) {
                         case "normal":
                             block = new NormalBlock(b_x, b_y);
@@ -76,6 +76,12 @@ public class ArenaBuilder {
             }
             b_y += blockHeight;
         }
+//        block = new ExplosiveBlock(getArena().getPosition().getX(),30);
+//        blocks.add(block);
+//        blockCollisions.add(new ExplosiveBlockCollision(arena,block));
+//        block = new VerticalBlock(getArena().getPosition().getX(),33);
+//        blocks.add(block);
+//        blockCollisions.add(new VerticalBlockCollision(arena,block));
         arena.setBlockCollisions(blockCollisions);
         return blocks;
     }

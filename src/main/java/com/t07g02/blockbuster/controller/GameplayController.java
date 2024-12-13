@@ -18,6 +18,7 @@ public class GameplayController extends Controller<Arena>{
     private final int HORIZONTAL = 1;
     private int speed;
     private long timing;
+    private ArrayList<BlockCollision> blocksToDestroy = new ArrayList<>();
 
     public GameplayController(Arena model) {
         super(model);
@@ -28,6 +29,7 @@ public class GameplayController extends Controller<Arena>{
     public void step(Game game, KeyStroke key, long time) {
 
         if (time - timing >= speed){
+            destroyOneBlock();
             blocksCollision();
             timing = time;
         }
@@ -40,13 +42,12 @@ public class GameplayController extends Controller<Arena>{
     private void blocksCollision() {
         Position posBall = getModel().getBall().getPosition();
         Ball ball = getModel().getBall();
-        BlockCollision destroyedBlock = null;
 
         for (BlockCollision blockCollision : getModel().getBlockCollisions()){
             Position posBlock = blockCollision.getBlock().getPosition();
             int inversion = checkCollision(posBall,posBlock);
             if(inversion != -1){
-                destroyedBlock = blockCollision;
+                blocksToDestroy.add(blockCollision);
                 if(!ball.isPowerBall()) {
                     switch (inversion) {
                         case VERTICAL:
@@ -58,16 +59,21 @@ public class GameplayController extends Controller<Arena>{
                     }
                 }
             }
-        }
-
-        if (destroyedBlock != null) {
-            destroyedBlock.destroy();
-            if(destroyedBlock.isDestroyable()){
-                getModel().getBlockCollisions().remove(destroyedBlock);
+            if(blockCollision.isDestroyable()){
+                blocksToDestroy.add(blockCollision);
             }
         }
     }
 
+    private void destroyOneBlock(){
+        if(!blocksToDestroy.isEmpty()){
+            BlockCollision blockToDelete = blocksToDestroy.get(0);
+            getModel().getBlocks().remove(blockToDelete.getBlock());
+            getModel().getBlockCollisions().remove(blockToDelete);
+            blockToDelete.destroy();
+            blocksToDestroy.remove(blockToDelete);
+        }
+    }
     private int checkCollision(Position posBall, Position posBlock) {
 
         if ((posBall.getX() >= posBlock.getX() && posBall.getX() <= posBlock.getX() + 10) &&

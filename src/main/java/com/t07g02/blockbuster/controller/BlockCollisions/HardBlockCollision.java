@@ -11,7 +11,6 @@ public class HardBlockCollision extends BlockCollision{
     @Override
     public void destroy() {
         if(block.getHits() == 1){
-            model.getBlocks().remove(block);
             destroyable = true;
         }
         else{
