@@ -10,16 +10,11 @@ public class MenuLoserViewer extends MenuFinalViewer{
         super(model);
     }
 
-    /*@Override
-    protected void drawTitle(TextGraphics graphics){
-        graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
-        graphics.putString(getModel().titlePosition.getX(), getModel().titlePosition.getY(), "GAME OVER!");
-    }*/
 
     @Override
     protected void drawTitle(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
-        drawAscii(graphics, getModel().titlePosition.getX()-5, getModel().titlePosition.getY());
+        drawAscii(graphics, getModel().titlePosition.getX()+5, getModel().titlePosition.getY());
     }
 
 
@@ -51,7 +46,7 @@ public class MenuLoserViewer extends MenuFinalViewer{
 
         for (int i = 0; i < model.getNumberEntries(); i++) {
             x = model.entriesPosition.getX();
-            y = model.entriesPosition.getY() + 3*i;
+            y = model.entriesPosition.getY() + 4*i;
 
             switch (i) {
                 case 0:
@@ -68,16 +63,16 @@ public class MenuLoserViewer extends MenuFinalViewer{
 
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y - 1, "╔══════════════╗");
+            graphics.putString(40, y - 1, "╔══════════════╗");
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y, "║");
-            graphics.putString(45, y, "║");
+            graphics.putString(40, y, "║");
+            graphics.putString(55, y, "║");
 
             graphics.setForegroundColor(TextColor.Factory.fromString(color));
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y + 1, "╚══════════════╝");
+            graphics.putString(40, y + 1, "╚══════════════╝");
         }
     }
 }

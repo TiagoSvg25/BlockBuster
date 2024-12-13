@@ -13,11 +13,14 @@ public class MenuInstructionsViewer extends MenuViewer {
 
     protected void drawTitle(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-        graphics.putString(getModel().titlePosition.getX(), getModel().titlePosition.getY(), "Instruções do Jogo:");
+        graphics.putString(getModel().titlePosition.getX()+18, getModel().titlePosition.getY(), "Instruções do Jogo:");
 
         String[] instructions = {
+                "",
                 "1. Utilize as setas do teclado para mover a plataforma.",
+                "",
                 "2. Destrua os blocos e evite que a bola caia.",
+                "",
                 "3. Aproveite os blocos especiais para ganhar vantagens."
         };
 
@@ -32,7 +35,7 @@ public class MenuInstructionsViewer extends MenuViewer {
 
         for (int i = 0; i < model.getNumberEntries(); i++) {
             x = model.entriesPosition.getX();
-            y = model.entriesPosition.getY() + 3*i;
+            y = model.entriesPosition.getY() + 4*i;
 
 
             String color = model.isSelected(i) ? "#FFD700" : "#FFFFFF";
@@ -42,16 +45,16 @@ public class MenuInstructionsViewer extends MenuViewer {
 
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y - 1, "╔══════════════╗");
+            graphics.putString(40, y - 1, "╔══════════════╗");
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y, "║");
-            graphics.putString(45, y, "║");
+            graphics.putString(40, y, "║");
+            graphics.putString(55, y, "║");
 
             graphics.setForegroundColor(TextColor.Factory.fromString(color));
 
             graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));
-            graphics.putString(30, y + 1, "╚══════════════╝");
+            graphics.putString(40, y + 1, "╚══════════════╝");
         }
     }
 
