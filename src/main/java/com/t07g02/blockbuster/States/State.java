@@ -10,7 +10,7 @@ import java.io.IOException;
 
 public abstract class State<T>{
      private final T model;
-     protected final Controller<T> controller;
+     protected Controller<T> controller;
      protected final Viewer<T> viewer;
      private KeyStroke nextAction;
 
@@ -27,6 +27,10 @@ public abstract class State<T>{
 
      public abstract Controller<T> getController();
 
+     public void setController(Controller<T> controller){
+          this.controller = controller;
+     }
+
      public abstract Viewer<T> getViewer();
 
      public KeyStroke getNextAction(Screen screen) throws IOException {
@@ -34,7 +38,6 @@ public abstract class State<T>{
      }
 
      public void step(Game game, Screen screen, long time) throws IOException {
-          System.out.println(controller.isVisible());
           if(controller.isVisible()){
                viewer.draw(screen);
           }

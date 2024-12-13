@@ -5,12 +5,14 @@ public class Ball extends Element {
     private int velocity_x;
     private int velocity_y;
     private double velocity_mod;
-    private boolean newBall;
+    private boolean powerBall;
+    private boolean powerBallFlag;
     public Ball(int pos_x,int pos_y){
         super(pos_x,pos_y);
         velocity_x = 0;
         velocity_y = 1;
-        newBall = true;
+        powerBall = false;
+        powerBallFlag = true;
     }
 
     public int getVelocity_x() {
@@ -39,11 +41,19 @@ public class Ball extends Element {
         this.velocity_mod = Math.sqrt(Math.pow(velocity_x, 2) + Math.pow(velocity_y, 2));;
     }
 
-    public boolean isNewBall() {
-        return newBall;
+    public boolean isPowerBall() {
+        return powerBall;
     }
 
-    public void setNewBall(boolean newBall) {
-        this.newBall = newBall;
+    public void setPowerBall(boolean powerBall) {
+        this.powerBall = powerBall;
+    }
+
+    public boolean isPowerBallFlag() {
+        return powerBallFlag;
+    }
+
+    public void setPowerBallFlag(boolean powerBallFlag) {
+        this.powerBallFlag = powerBallFlag;
     }
 }

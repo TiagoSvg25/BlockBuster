@@ -31,8 +31,7 @@ public class Game {
         try {
             state = new MenuInitialState(new MenuInitial());
 
-            TerminalSize terminalSize = new TerminalSize(77,45);
-            TerminalPosition terminalPosition = new TerminalPosition(10,10);
+            TerminalSize terminalSize = new TerminalSize(97,55);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
             Terminal terminal = terminalFactory.createTerminal();
             screen = new TerminalScreen(terminal);

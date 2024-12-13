@@ -10,16 +10,4 @@ public class LifeBlock extends Block{
         super(x,y);
         blockViewer = new LifeBlockViewer();
     }
-
-    @Override
-    public String destroy() {
-        destroyed = true;
-        return "life";
-    }
-
-
-    public boolean isDestroyed() {
-        return destroyed;
-    }
-
 }
