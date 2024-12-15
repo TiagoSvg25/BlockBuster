@@ -3,7 +3,7 @@ package com.t07g02.blockbuster.controller.menu;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.States.MenuInitialState;
+import com.t07g02.blockbuster.States.menuState.MenuInitialState;
 import com.t07g02.blockbuster.controller.Controller;
 import com.t07g02.blockbuster.model.menu.Menu;
 import com.t07g02.blockbuster.model.menu.MenuInitial;

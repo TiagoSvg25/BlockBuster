@@ -1,18 +1,18 @@
 package com.t07g02.blockbuster.model.game.elements;
 
 
-import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
-import com.t07g02.blockbuster.viewer.BlockViewer;
+import com.t07g02.blockbuster.viewer.blockViewer.BlockViewer;
 
 public abstract class Block extends Element{
     protected int sizex = 11, sizey = 3;
     protected boolean destroyed;
     protected BlockViewer blockViewer;
-    protected int hits;
+    protected int lifes;
 
     public Block(int x, int y) {
         super(x, y);
         this.destroyed = false;
+        this.lifes = 1;
     }
 
     public int getSizeX() {
@@ -28,9 +28,9 @@ public abstract class Block extends Element{
     }
 
 
-    public int getHits(){return hits;};
+    public int getLifes(){return lifes;};
 
-    public void setHits(int hits) {
-        this.hits = hits;
+    public void setLifes(int lifes) {
+        this.lifes = lifes;
     }
 }

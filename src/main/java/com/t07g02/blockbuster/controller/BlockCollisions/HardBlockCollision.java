@@ -10,11 +10,11 @@ public class HardBlockCollision extends BlockCollision{
 
     @Override
     public void destroy() {
-        if(block.getHits() == 1){
+        if(block.getLifes() == 1){
             destroyable = true;
         }
         else{
-            block.setHits(1);
+            block.setLifes(1);
         }
     }
 }

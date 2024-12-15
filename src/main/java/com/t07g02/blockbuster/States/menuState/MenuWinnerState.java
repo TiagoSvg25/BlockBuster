@@ -1,13 +1,11 @@
-package com.t07g02.blockbuster.States;
+package com.t07g02.blockbuster.States.menuState;
 
 import com.t07g02.blockbuster.controller.Controller;
-import com.t07g02.blockbuster.controller.menu.MenuLoserController;
 import com.t07g02.blockbuster.controller.menu.MenuWinnerController;
 import com.t07g02.blockbuster.model.menu.Menu;
 import com.t07g02.blockbuster.model.menu.MenuFinal;
 import com.t07g02.blockbuster.model.menu.MenuWinner;
-import com.t07g02.blockbuster.viewer.MenuLoserViewer;
-import com.t07g02.blockbuster.viewer.MenuWinnerViewer;
+import com.t07g02.blockbuster.viewer.menuViewer.MenuWinnerViewer;
 import com.t07g02.blockbuster.viewer.Viewer;
 
 public class MenuWinnerState extends MenuFinalState{

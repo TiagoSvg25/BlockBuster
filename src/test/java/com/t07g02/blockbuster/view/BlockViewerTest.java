@@ -4,7 +4,7 @@ import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.elements.Block;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
-import com.t07g02.blockbuster.viewer.BlockViewer;
+import com.t07g02.blockbuster.viewer.blockViewer.BlockViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

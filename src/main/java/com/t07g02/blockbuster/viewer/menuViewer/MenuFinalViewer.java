@@ -1,4 +1,4 @@
-package com.t07g02.blockbuster.viewer;
+package com.t07g02.blockbuster.viewer.menuViewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t07g02.blockbuster.model.menu.Menu;

@@ -2,7 +2,7 @@ package com.t07g02.blockbuster.controller;
 
 import com.googlecode.lanterna.input.KeyType;
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.States.MenuPauseState;
+import com.t07g02.blockbuster.States.menuState.MenuPauseState;
 import com.t07g02.blockbuster.controller.menu.MenuPauseController;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;

@@ -76,12 +76,6 @@ public class ArenaBuilder {
             }
             b_y += blockHeight;
         }
-//        block = new ExplosiveBlock(getArena().getPosition().getX(),30);
-//        blocks.add(block);
-//        blockCollisions.add(new ExplosiveBlockCollision(arena,block));
-//        block = new VerticalBlock(getArena().getPosition().getX(),33);
-//        blocks.add(block);
-//        blockCollisions.add(new VerticalBlockCollision(arena,block));
         arena.setBlockCollisions(blockCollisions);
         return blocks;
     }

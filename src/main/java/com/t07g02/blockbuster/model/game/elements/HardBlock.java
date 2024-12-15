@@ -1,14 +1,12 @@
 package com.t07g02.blockbuster.model.game.elements;
 
-import com.googlecode.lanterna.terminal.swing.TerminalScrollController;
-import com.t07g02.blockbuster.viewer.HardBlockViewer;
+import com.t07g02.blockbuster.viewer.blockViewer.HardBlockViewer;
 
 public class HardBlock extends Block{
-    private int hits;
 
     public HardBlock(int x, int y) {
         super(x,y);
-        this.hits = 0;
+        this.lifes = 2;
         blockViewer = new HardBlockViewer();
     }
 }

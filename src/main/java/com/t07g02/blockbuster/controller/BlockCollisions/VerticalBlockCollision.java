@@ -27,7 +27,13 @@ public class VerticalBlockCollision extends BlockCollision{
         }
         if(!blocksToDestroy.isEmpty()){
             for(BlockCollision blockCollision : blocksToDestroy){
-                blockCollision.destroy();
+                if(!(blockCollision instanceof VerticalBlockCollision)){
+                    blockCollision.destroy();
+                }
+                else{
+                    model.getBlockCollisions().remove(blockCollision);
+                    model.getBlocks().remove(blockCollision.getBlock());
+                }
             }
         }
     }

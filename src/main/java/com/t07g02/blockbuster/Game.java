@@ -1,10 +1,7 @@
 package com.t07g02.blockbuster;
 
-import com.t07g02.blockbuster.States.ArenaState;
-import com.t07g02.blockbuster.States.MenuInitialState;
+import com.t07g02.blockbuster.States.menuState.MenuInitialState;
 import com.t07g02.blockbuster.States.State;
-import com.t07g02.blockbuster.model.game.Arena;
-import com.googlecode.lanterna.TerminalPosition;
 
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -13,7 +10,6 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.t07g02.blockbuster.model.game.ArenaBuilder;
 import com.t07g02.blockbuster.model.menu.MenuInitial;
 
 import java.io.IOException;

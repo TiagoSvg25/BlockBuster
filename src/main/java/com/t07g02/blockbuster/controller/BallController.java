@@ -1,7 +1,7 @@
 package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.States.MenuLoserState;
+import com.t07g02.blockbuster.States.menuState.MenuLoserState;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -26,7 +26,7 @@ public class BallController extends Controller<Arena> {
         ballVisible = false;
         speed = 21;
         graceTime = 1000;
-        powerTime = 5000;
+        powerTime = 4000;
     }
 
     @Override

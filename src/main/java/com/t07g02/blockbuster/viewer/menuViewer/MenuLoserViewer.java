@@ -1,4 +1,4 @@
-package com.t07g02.blockbuster.viewer;
+package com.t07g02.blockbuster.viewer.menuViewer;
 
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;

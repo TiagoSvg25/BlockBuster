@@ -2,13 +2,11 @@ package com.t07g02.blockbuster.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.States.MenuWinnerState;
+import com.t07g02.blockbuster.States.menuState.MenuWinnerState;
 import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;
-import com.t07g02.blockbuster.model.game.elements.Block;
-import com.t07g02.blockbuster.model.game.elements.Destroyable;
 import com.t07g02.blockbuster.model.menu.MenuWinner;
 
 import java.util.ArrayList;
@@ -47,16 +45,18 @@ public class GameplayController extends Controller<Arena>{
             Position posBlock = blockCollision.getBlock().getPosition();
             int inversion = checkCollision(posBall,posBlock);
             if(inversion != -1){
-                blocksToDestroy.add(blockCollision);
-                if(!ball.isPowerBall()) {
-                    switch (inversion) {
-                        case VERTICAL:
-                            ball.setVelocity_y(-ball.getVelocity_y());
-                            break;
-                        case HORIZONTAL:
-                            ball.setVelocity_x(-ball.getVelocity_x());
-                            break;
-                    }
+                boolean isPowerBall = ball.isPowerBall();
+                int blockLives = blockCollision.getBlock().getLifes();
+
+                if (!isPowerBall || blockLives > 1) {
+                    deflectBall(inversion);
+                }
+
+                if (blockLives <= 1) {
+                    blocksToDestroy.add(blockCollision);
+                }
+                else {
+                    blockCollision.destroy();
                 }
             }
             if(blockCollision.isDestroyable()){
@@ -65,15 +65,6 @@ public class GameplayController extends Controller<Arena>{
         }
     }
 
-    private void destroyOneBlock(){
-        if(!blocksToDestroy.isEmpty()){
-            BlockCollision blockToDelete = blocksToDestroy.get(0);
-            getModel().getBlocks().remove(blockToDelete.getBlock());
-            getModel().getBlockCollisions().remove(blockToDelete);
-            blockToDelete.destroy();
-            blocksToDestroy.remove(blockToDelete);
-        }
-    }
     private int checkCollision(Position posBall, Position posBlock) {
 
         if ((posBall.getX() >= posBlock.getX() && posBall.getX() <= posBlock.getX() + 10) &&
@@ -87,4 +78,24 @@ public class GameplayController extends Controller<Arena>{
         else return -1;
     }
 
+    private void deflectBall(int inversion){
+        Ball ball = getModel().getBall();
+        switch (inversion) {
+            case VERTICAL:
+                ball.setVelocity_y(-ball.getVelocity_y());
+                break;
+            case HORIZONTAL:
+                ball.setVelocity_x(-ball.getVelocity_x());
+                break;
+        }
+    }
+    private void destroyOneBlock(){
+        if(!blocksToDestroy.isEmpty()){
+            BlockCollision blockToDelete = blocksToDestroy.get(0);
+            getModel().getBlocks().remove(blockToDelete.getBlock());
+            getModel().getBlockCollisions().remove(blockToDelete);
+            blockToDelete.destroy();
+            blocksToDestroy.remove(blockToDelete);
+        }
+    }
 }

@@ -11,7 +11,9 @@ public class LifeBlockCollision extends BlockCollision{
 
     @Override
     public void destroy() {
+        if(destroyable==false){
+            model.setLifes(model.getLifes()+1);
+        }
         destroyable = true;
-        model.setLifes(model.getLifes()+1);
     }
 }
