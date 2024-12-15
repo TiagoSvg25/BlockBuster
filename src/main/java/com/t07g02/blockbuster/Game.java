@@ -21,8 +21,6 @@ public class Game {
     private State state;
 
 
-
-
     private Game() {
         try {
             state = new MenuInitialState(new MenuInitial());
@@ -57,28 +55,27 @@ public class Game {
     }
 
     public void run() {
-        final int targetFrameRate = 60; // Target 60 FPS
-        final long frameTime = 1000 / targetFrameRate; // Milliseconds per frame
+        final int targetFrameRate = 60;
+        final long frameTime = 1000 / targetFrameRate;
         try {
             while (true) {
-                long time = System.currentTimeMillis(); // Capture the start time
+                long time = System.currentTimeMillis();
 
-                // Step the state (draw and process inputs)
                 state.step(this, screen, time);
 
                 if (state==null) {break;}
-                // Handle key inputs
+
                 KeyStroke keyStroke = state.getNextAction(screen);
                 if (keyStroke != null) {
                     if (keyStroke.getKeyType() == KeyType.EOF) {
-                        break; // Exit the game on EOF
+                        break;
                     }
                 }
 
-                // Calculate elapsed time and adjust to maintain frame rate
+
                 long elapsedTime = System.currentTimeMillis() - time;
                 if (elapsedTime < frameTime) {
-                    Thread.sleep(frameTime - elapsedTime); // Sleep for the remaining frame time
+                    Thread.sleep(frameTime - elapsedTime);
                 }
             }
         } catch (IOException | InterruptedException e) {
