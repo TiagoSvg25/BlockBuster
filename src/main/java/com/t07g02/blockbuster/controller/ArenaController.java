@@ -20,10 +20,8 @@ public class ArenaController extends Controller<Arena>{
         this.gameplayController = new GameplayController(model);
     }
 
-
     @Override
     public void step(Game game, KeyStroke key, long time) {
-
         if (key == null){
             ballController.step(game, null, time);
             gameplayController.step(game,null,time);

@@ -21,7 +21,7 @@ public class BallController extends Controller<Arena> {
     public BallController(Arena model) {
         super(model);
         timing = 0;
-        gracetimeStart = System.currentTimeMillis();
+        gracetimeStart = -1;
         powerTimeStart = -1;
         ballVisible = false;
         speed = 21;
@@ -56,14 +56,14 @@ public class BallController extends Controller<Arena> {
 
 
             Position nextPosition = new Position(ball.getPosition().getX() + ball.getVelocity_x(),ball.getPosition().getY() + ball.getVelocity_y());
-            correctSetPosition(ball.getPosition(),nextPosition);
+            correctSetPosition(nextPosition);
             platformCollision();
             boundsCollision(game);
             timing = time;
         }
     }
 
-    private void correctSetPosition(Position currentPosition, Position nextPosition){
+    private void correctSetPosition(Position nextPosition){
         Ball ball = getModel().getBall();
         int leftBound = getModel().getPosition().getX()-1;
         int rightBound = getModel().getPosition().getX()+getModel().getWidth()-1;
@@ -73,10 +73,10 @@ public class BallController extends Controller<Arena> {
         }
         else{
             if(nextPosition.getX()<=leftBound){
-                ball.setPosition(leftBound+1,nextPosition.getY());
+                ball.setPosition(leftBound+1,nextPosition.getY()+ ball.getVelocity_y());
             }
             if(nextPosition.getX()>=rightBound){
-                ball.setPosition(rightBound-1,nextPosition.getY());
+                ball.setPosition(rightBound-1,nextPosition.getY()+ ball.getVelocity_y());
             }
             if(nextPosition.getY()<=upperBound) {
                 ball.setPosition(nextPosition.getX(), upperBound + 1);
@@ -84,29 +84,14 @@ public class BallController extends Controller<Arena> {
         }
     }
 
-    private void powerTimeControl(Ball ball, long time){
-        if(ball.isPowerBall() && ball.isPowerBallFlag()){
-            powerTimeStart = System.currentTimeMillis();
-            ball.setPowerBallFlag(false);
-        }
-        if (powerTimeStart > 0 && (time - powerTimeStart >= powerTime)) {
-            powerTime = -1;
-            ball.setPowerBall(false);
-        }
+    public int getGraceTime() {
+        return graceTime;
     }
 
-    private void graceTimeControl(Ball ball, long time){
-        if (gracetimeStart > 0 && (time - gracetimeStart < graceTime)) {
-            ball.setPosition(getModel().getPlatform().getPosition().getX()+getModel().getPlatform().getSpace_size()/2,ball.getPosition().getY());
-            ballVisible = (time - gracetimeStart) / 200 % 2 == 0;
-            return;
-        }
-
-        if (gracetimeStart > 0 && (time - gracetimeStart >= graceTime)) {
-            gracetimeStart = -1;
-            ballVisible = true;
-        }
+    public void setGraceTimeStart(long graceTimeStart) {
+        this.gracetimeStart = gracetimeStart;
     }
+
     private void platformCollision() {
         Ball ball = getModel().getBall();
         Position ball_pos = ball.getPosition();

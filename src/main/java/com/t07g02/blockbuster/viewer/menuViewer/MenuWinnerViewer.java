@@ -13,7 +13,7 @@ public class MenuWinnerViewer extends MenuFinalViewer{
     @Override
     protected void drawTitle(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
-        drawAscii(graphics, getModel().titlePosition.getX()+1, getModel().titlePosition.getY());
+        drawAscii(graphics, getModel().titlePosition.getX()+10, getModel().titlePosition.getY());
     }
 
 

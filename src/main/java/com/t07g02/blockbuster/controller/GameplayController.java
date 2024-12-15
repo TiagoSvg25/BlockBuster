@@ -65,18 +65,51 @@ public class GameplayController extends Controller<Arena>{
         }
     }
 
-    private int checkCollision(Position posBall, Position posBlock) {
+    private int checkCollision(Position currBall, Position posBlock) {
+        Position prevBall = new Position(currBall.getX()-getModel().getBall().getVelocity_x(), currBall.getY()-getModel().getBall().getVelocity_y());
+        int blockLeft = posBlock.getX();
+        int blockRight = blockLeft + 10;
+        int blockTop = posBlock.getY();
+        int blockBottom = blockTop + 3;
 
-        if ((posBall.getX() >= posBlock.getX() && posBall.getX() <= posBlock.getX() + 10) &&
-            (posBall.getY() >= posBlock.getY() && posBall.getY() <= posBlock.getY() + 3)) {
-            if (posBall.getY() == posBlock.getY() || posBall.getY() == posBlock.getY() + 3) {
+        if (prevBall.getY() < blockTop && currBall.getY() >= blockTop &&
+                currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
+            return VERTICAL;
+        }
+        if (prevBall.getY() > blockBottom && currBall.getY() <= blockBottom &&
+                currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
+            return VERTICAL;
+        }
+
+
+        if (prevBall.getX() < blockLeft && currBall.getX() >= blockLeft &&
+                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+            return HORIZONTAL;
+        }
+        if (prevBall.getX() > blockRight && currBall.getX() <= blockRight &&
+                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+            return HORIZONTAL;
+        }
+
+
+        if (currBall.getX() >= blockLeft && currBall.getX() <= blockRight &&
+                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+
+            int distToLeft = Math.abs(currBall.getX() - blockLeft);
+            int distToRight = Math.abs(currBall.getX() - blockRight);
+            int distToTop = Math.abs(currBall.getY() - blockTop);
+            int distToBottom = Math.abs(currBall.getY() - blockBottom);
+
+            if (Math.min(distToTop, distToBottom) < Math.min(distToLeft, distToRight)) {
                 return VERTICAL;
             } else {
                 return HORIZONTAL;
             }
         }
-        else return -1;
+
+        return -1;
     }
+
 
     private void deflectBall(int inversion){
         Ball ball = getModel().getBall();

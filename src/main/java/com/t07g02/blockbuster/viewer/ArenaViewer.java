@@ -45,8 +45,8 @@ public class ArenaViewer extends Viewer<Arena>{
     public void drawModel(Arena model, Screen screen) {
         drawArenaBorder(screen, model);
         drawUI(screen, model);
-        drawMultipleBlocks(screen, model.getBlocks());
         drawSingleElement(screen, model.getBall(), new BallViewer());
+        drawMultipleBlocks(screen, model.getBlocks());
         drawSingleElement(screen, model.getPlatform(), new PlatformViewer());
     }
     private void drawMultipleBlocks(Screen screen, List<Block> blocks){
