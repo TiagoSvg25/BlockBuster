@@ -116,9 +116,11 @@ public class GameplayController extends Controller<Arena>{
         switch (inversion) {
             case VERTICAL:
                 ball.setVelocity_y(-ball.getVelocity_y());
+                ball.setPosition(new Position(ball.getPosition().getX(),ball.getPosition().getY() + ball.getVelocity_y()));
                 break;
             case HORIZONTAL:
                 ball.setVelocity_x(-ball.getVelocity_x());
+                ball.setPosition(new Position(ball.getPosition().getX() + ball.getVelocity_x(), ball.getPosition().getY()));
                 break;
         }
     }

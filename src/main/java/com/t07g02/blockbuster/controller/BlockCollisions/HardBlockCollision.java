@@ -14,7 +14,7 @@ public class HardBlockCollision extends BlockCollision{
             destroyable = true;
         }
         else{
-            block.setLifes(1);
+            block.setLifes(block.getLifes()-1);
         }
     }
 }
