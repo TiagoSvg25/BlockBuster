@@ -84,13 +84,6 @@ public class BallController extends Controller<Arena> {
         }
     }
 
-    public int getGraceTime() {
-        return graceTime;
-    }
-
-    public void setGraceTimeStart(long graceTimeStart) {
-        this.gracetimeStart = gracetimeStart;
-    }
 
     private void platformCollision() {
         Ball ball = getModel().getBall();
