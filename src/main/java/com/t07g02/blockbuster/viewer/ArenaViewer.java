@@ -8,6 +8,7 @@ import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Block;
 import com.t07g02.blockbuster.model.game.elements.Element;
 import com.googlecode.lanterna.screen.Screen;
+import com.t07g02.blockbuster.viewer.blockViewer.BlockViewer;
 
 import java.util.List;
 
@@ -46,12 +47,12 @@ public class ArenaViewer extends Viewer<Arena>{
         drawArenaBorder(screen, model);
         drawUI(screen, model);
         drawSingleElement(screen, model.getBall(), new BallViewer());
-        drawMultipleBlocks(screen, model.getBlocks());
+        drawMultipleBlocks(screen, model.getBlocks(),new BlockViewer());
         drawSingleElement(screen, model.getPlatform(), new PlatformViewer());
     }
-    private void drawMultipleBlocks(Screen screen, List<Block> blocks){
+    private void drawMultipleBlocks(Screen screen, List<Block> blocks, BlockViewer blockViewer){
         for(Block block : blocks){
-            block.getBlockViewer().draw(block, screen);
+            blockViewer.draw(block,screen);
         }
     }
     private void drawSingleElement(Screen screen, Element element, ElementViewer viewer){
