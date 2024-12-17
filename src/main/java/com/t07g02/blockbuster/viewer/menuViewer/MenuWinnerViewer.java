@@ -18,7 +18,7 @@ public class MenuWinnerViewer extends MenuFinalViewer{
 
 
     protected void drawAscii(TextGraphics graphics, int x, int y) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
+        graphics.setForegroundColor(TextColor.Factory.fromString("#00BFFF"));
 
 
         String[] art = {

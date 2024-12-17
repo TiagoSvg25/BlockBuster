@@ -14,24 +14,23 @@ public class MenuLoserViewer extends MenuFinalViewer{
     @Override
     protected void drawTitle(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#00FFFF"));
-        drawAscii(graphics, getModel().titlePosition.getX()+5, getModel().titlePosition.getY());
+        drawAscii(graphics, getModel().titlePosition.getX()+11, getModel().titlePosition.getY());
     }
 
 
     protected void drawAscii(TextGraphics graphics, int x, int y) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
+        graphics.setForegroundColor(TextColor.Factory.fromString("#00BFFF"));
 
 
         String[] art = {
-                "   _____                                 ____                            _  ",
-                "  / ____|                               / __ \\                          | | ",
-                " | |  __    __ _   _ __ ___     ___    | |  | | __   __   ___   _ __    | | ",
-                " | | |_ |  / _` | | '_ ` _ \\   / _ \\   | |  | | \\ \\ / /  / _ \\ | '__|   | | ",
-                " | |__| | | (_| | | | | | | | |  __/   | |__| |  \\ V /  |  __/ | |      |_| ",
-                "  \\_____|  \\__,_| |_| |_| |_|  \\___|    \\____/    \\_/    \\___| |_|      (_) ",
-                "                                                                            ",
-                "                                                                            "
+                "  _____                      _                _              _ ",
+                " |  __ \\                    | |              | |            | |",
+                " | |__) |   ___   _ __    __| |   ___   ___  | |_    ___    | |",
+                " |  ___/   / _ \\ | '__|  / _` |  / _ \\ / __| | __|  / _ \\   | |",
+                " | |      |  __/ | |    | (_| | |  __/ \\__ \\ | |_  |  __/   |_|",
+                " |_|       \\___| |_|     \\__,_|  \\___| |___/  \\__|  \\___|   (_)"
         };
+
 
 
         for (int i = 0; i < art.length; i++) {
