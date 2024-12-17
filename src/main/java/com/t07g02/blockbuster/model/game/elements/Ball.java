@@ -6,9 +6,11 @@ public class Ball extends Element {
     private int velocity_y;
     private double velocity_mod;
     private boolean powerBall;
+    public long powerTimeStart;
     private boolean powerBallFlag;
     public Ball(int pos_x,int pos_y){
         super(pos_x,pos_y);
+        powerTimeStart = -1;
         velocity_x = 0;
         velocity_y = 1;
         powerBall = false;

@@ -17,12 +17,10 @@ public class BallController extends Controller<Arena> {
     private int graceTime;
     private long gracetimeStart;
     private long powerTime;
-    private long powerTimeStart;
     public BallController(Arena model) {
         super(model);
         timing = 0;
         gracetimeStart = -1;
-        powerTimeStart = -1;
         ballVisible = false;
         speed = 21;
         graceTime = 1000;
@@ -44,12 +42,12 @@ public class BallController extends Controller<Arena> {
             ballVisible = true;
         }
         if(ball.isPowerBall() && ball.isPowerBallFlag()){
-            powerTimeStart = System.currentTimeMillis();
             ball.setPowerBallFlag(false);
         }
-        if (powerTimeStart > 0 && (time - powerTimeStart >= powerTime)) {
-            powerTime = -1;
+        if (ball.powerTimeStart > 0 && (time - ball.powerTimeStart >= powerTime)) {
+            ball.powerTimeStart = -1;
             ball.setPowerBall(false);
+            ball.setPowerBallFlag(true);
         }
 
         if (time - timing >= speed * ball.getVelocity_mod() - 6 * (ball.getVelocity_mod())-1) {

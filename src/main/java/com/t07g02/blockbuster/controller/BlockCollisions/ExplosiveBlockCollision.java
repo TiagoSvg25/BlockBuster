@@ -16,6 +16,8 @@ public class ExplosiveBlockCollision extends BlockCollision{
         destroyable = true;
         Block block0 = block;
         ArrayList<BlockCollision> blocksToDestroy = new ArrayList<>();
+        model.getBlocks().remove(block);
+        model.getBlockCollisions().remove(this);
         for(BlockCollision blockCollision : model.getBlockCollisions()){
             Position posBlock1 = blockCollision.getBlock().getPosition();
             Position posBlock = block0.getPosition();
@@ -29,6 +31,7 @@ public class ExplosiveBlockCollision extends BlockCollision{
             }
         }
         if(!blocksToDestroy.isEmpty()){
+
             for(BlockCollision blockCollision : blocksToDestroy){
                 blockCollision.destroy();
             }

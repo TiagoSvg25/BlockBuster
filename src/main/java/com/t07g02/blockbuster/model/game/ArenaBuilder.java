@@ -103,7 +103,7 @@ public class ArenaBuilder {
     }
 
     public void createArena() throws IOException {
-        arena.setBlocks(buildBlocks(11,3, 4, getBlockNames("arena.txt")));
+        arena.setBlocks(buildBlocks(11,3, 5, getBlockNames("arena.txt")));
         arena.setBall(new Ball(getArena().getPosition().getX()+getArena().getWidth()/2, getArena().getPosition().getY()+ getArena().getHeight()-25));
         int platSize = 20;
         arena.setPlatform(new Platform(getArena().getPosition().getX()+getArena().getWidth()/2-platSize/2, getArena().getPosition().getY()+ getArena().getHeight()-5, platSize));
