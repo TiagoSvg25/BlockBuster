@@ -12,8 +12,8 @@ public class HardBlock extends Block{
             "|_/‾\\_/‾\\_|",
             "|‾\\_/‾‾\\_/|",
             "|_/‾‾‾\\_/‾|"));
-    private String foregroundColor = "#c5c5c5";
-    private String backgroundColor = "#808080";
+    private String foregroundColor = "#808080";
+    private String backgroundColor = "#c5c5c5";
     public HardBlock(int x, int y) {
         super(x,y);
         this.lifes = 2;
