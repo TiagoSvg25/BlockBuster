@@ -1,5 +1,6 @@
 package com.t07g02.blockbuster.view;
 
+import com.googlecode.lanterna.TextColor;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.elements.Block;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -22,16 +23,21 @@ public class BlockViewerTest {
         graphics = Mockito.mock(TextGraphics.class);
 
         Mockito.when(screen.newTextGraphics()).thenReturn(graphics);
-        Mockito.when(block.getPosition()).thenReturn(new Position(5, 5));
     }
 
+    //Teste comportamental
     @Test
     public void blockDraw() {
         BlockViewer blockViewer = new BlockViewer();
         blockViewer.draw(block,screen);
 
-        Mockito.verify(graphics, Mockito.times(1)).putString(5, 5, "|         |");
-        Mockito.verify(graphics, Mockito.times(1)).putString(5, 6, "|         |");
-        Mockito.verify(graphics, Mockito.times(1)).putString(5, 7, "|_________|");
+        Mockito.verify(graphics,Mockito.times(1)).setBackgroundColor(TextColor.Factory.fromString(block.getBackgroundColor()));
+        Mockito.verify(graphics,Mockito.times(1)).setForegroundColor(TextColor.Factory.fromString(block.getForegroundColor()));
+        int j = 0;
+        for (String s : block.getSkin()){
+            Mockito.verify(graphics,Mockito.times(1)).putString(block.getPosition().getX(), block.getPosition().getY() + j,s);
+            j++;
+        }
     }
+    //Teste
 }
