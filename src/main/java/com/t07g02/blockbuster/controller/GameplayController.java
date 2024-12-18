@@ -65,35 +65,36 @@ public class GameplayController extends Controller<Arena>{
         }
     }
 
-    private int checkCollision(Position currBall, Position posBlock) {
+    public int checkCollision(Position currBall, Position posBlock) {
         Position prevBall = new Position(currBall.getX()-getModel().getBall().getVelocity_x(), currBall.getY()-getModel().getBall().getVelocity_y());
         int blockLeft = posBlock.getX();
         int blockRight = blockLeft + 10;
         int blockTop = posBlock.getY();
-        int blockBottom = blockTop + 3;
+        int blockBottom = blockTop + 2;
 
         if (prevBall.getY() < blockTop && currBall.getY() >= blockTop &&
-                currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
+            currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
             return VERTICAL;
         }
+
         if (prevBall.getY() > blockBottom && currBall.getY() <= blockBottom &&
-                currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
+            currBall.getX() >= blockLeft && currBall.getX() <= blockRight) {
             return VERTICAL;
         }
 
 
         if (prevBall.getX() < blockLeft && currBall.getX() >= blockLeft &&
-                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+            currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
             return HORIZONTAL;
         }
         if (prevBall.getX() > blockRight && currBall.getX() <= blockRight &&
-                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+            currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
             return HORIZONTAL;
         }
 
 
         if (currBall.getX() >= blockLeft && currBall.getX() <= blockRight &&
-                currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
+            currBall.getY() >= blockTop && currBall.getY() <= blockBottom) {
 
             int distToLeft = Math.abs(currBall.getX() - blockLeft);
             int distToRight = Math.abs(currBall.getX() - blockRight);
@@ -110,8 +111,7 @@ public class GameplayController extends Controller<Arena>{
         return -1;
     }
 
-
-    private void deflectBall(int inversion){
+    public void deflectBall(int inversion){
         Ball ball = getModel().getBall();
         switch (inversion) {
             case VERTICAL:
@@ -124,6 +124,7 @@ public class GameplayController extends Controller<Arena>{
                 break;
         }
     }
+
     private void destroyOneBlock(){
         if(!blocksToDestroy.isEmpty()){
             BlockCollision blockToDelete = blocksToDestroy.get(0);
