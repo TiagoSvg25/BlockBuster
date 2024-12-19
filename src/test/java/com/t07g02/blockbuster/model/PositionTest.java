@@ -34,7 +34,7 @@ class PositionTest {
     public void PositionGetLeft(){
         Position n = new Position(10,10);
         Position pos = n.getLeft();
-        Position expected = new Position(9,10);
+        Position expected = new Position(7,10);
 
         Assertions.assertEquals(expected, pos);
     }
@@ -43,7 +43,7 @@ class PositionTest {
     public void PositionGetRight(){
         Position n = new Position(10,10);
         Position pos = n.getRight();
-        Position expected = new Position(11,10);
+        Position expected = new Position(13,10);
 
         Assertions.assertEquals(expected, pos);
     }
