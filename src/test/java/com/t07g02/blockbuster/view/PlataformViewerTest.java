@@ -7,10 +7,9 @@ import com.t07g02.blockbuster.model.game.elements.Platform;
 import com.t07g02.blockbuster.viewer.PlatformViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockedConstruction;
 import org.mockito.Mockito;
 
-public class PlataformViewTest {
+public class PlataformViewerTest {
     private Platform platform;
     private TextGraphics graphics;
     private Screen screen;
