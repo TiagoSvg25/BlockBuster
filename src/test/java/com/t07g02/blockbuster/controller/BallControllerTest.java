@@ -1,6 +1,7 @@
 package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
+
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Platform;
@@ -119,5 +120,6 @@ public class BallControllerTest {
         ballController.step(game,null,time);
 
         Assertions.assertEquals(expectedLifes, arena.getLifes());
+
     }
 }

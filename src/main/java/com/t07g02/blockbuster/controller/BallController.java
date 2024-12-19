@@ -11,17 +11,16 @@ import com.t07g02.blockbuster.model.menu.MenuLoser;
 public class BallController extends Controller<Arena> {
     private final int VERTICAL = 0;
     private final int HORIZONTAL = 1;
-    private boolean ballVisible;
     private long timing;
     private int speed;
     private int graceTime;
     private long gracetimeStart;
     private long powerTime;
+
     public BallController(Arena model) {
         super(model);
         timing = 0;
         gracetimeStart = -1;
-        ballVisible = false;
         speed = 21;
         graceTime = 1000;
         powerTime = 4000;
@@ -29,18 +28,16 @@ public class BallController extends Controller<Arena> {
 
     @Override
     public void step(Game game, KeyStroke key, long time) {
-
         Ball ball = getModel().getBall();
         if (gracetimeStart > 0 && (time - gracetimeStart < graceTime)) {
             ball.setPosition(getModel().getPlatform().getPosition().getX()+getModel().getPlatform().getSpace_size()/2,ball.getPosition().getY());
-            ballVisible = (time - gracetimeStart) / 200 % 2 == 0;
             return;
         }
 
         if (gracetimeStart > 0 && (time - gracetimeStart >= graceTime)) {
             gracetimeStart = -1;
-            ballVisible = true;
         }
+
         if(ball.isPowerBall() && ball.isPowerBallFlag()){
             ball.setPowerBallFlag(false);
         }
@@ -127,7 +124,6 @@ public class BallController extends Controller<Arena> {
             else {
                 getModel().setBall(new Ball(leftBound+getModel().getWidth()/2,  upperBound+ getModel().getHeight()-12));
                 gracetimeStart = System.currentTimeMillis();
-                ballVisible = false;
             }
         }
 
@@ -146,8 +142,4 @@ public class BallController extends Controller<Arena> {
         }
     }
 
-    @Override
-    public boolean isVisible() {
-        return ballVisible;
-    }
 }
