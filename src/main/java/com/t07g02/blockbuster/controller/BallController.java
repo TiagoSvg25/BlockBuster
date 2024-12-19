@@ -140,7 +140,7 @@ public class BallController extends Controller<Arena> {
             ball.setVelocity_x(-ball.getVelocity_x());
         }
 
-        if (ballY <= upperBound-1) {
+        if (ballY <= upperBound) {
             ball.setPosition(ball.getPosition().getX(), upperBound);
             ball.setVelocity_y(-ball.getVelocity_y());
         }
