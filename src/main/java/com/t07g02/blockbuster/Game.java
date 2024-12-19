@@ -54,7 +54,7 @@ public class Game {
         this.state = state;
     }
 
-    public void run() {
+    public void run() throws IOException {
         final int targetFrameRate = 60;
         final long frameTime = 1000 / targetFrameRate;
         try {
@@ -78,14 +78,10 @@ public class Game {
                     Thread.sleep(frameTime - elapsedTime);
                 }
             }
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                screen.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
+        catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+        screen.close();
     }
 }

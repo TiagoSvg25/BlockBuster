@@ -21,14 +21,14 @@ public class ExplosiveBlockCollision extends BlockCollision{
         for(BlockCollision blockCollision : model.getBlockCollisions()){
             Position posBlock1 = blockCollision.getBlock().getPosition();
             Position posBlock = block0.getPosition();
-            if(blockCollision.getBlock().getPosition()!=block0.getPosition()) {
+
                 if (posBlock1.getY() == posBlock.getY() && (posBlock1.getX() == posBlock.getX() - block0.getSizeX() || posBlock1.getX() == posBlock.getX() + block0.getSizeX())) {
                     blocksToDestroy.add(blockCollision);
                 }
                 if (posBlock1.getX() == posBlock.getX() && (posBlock1.getY() == posBlock.getY() - block0.getSizeY() || posBlock1.getY() == posBlock.getY() + block0.getSizeY())) {
                     blocksToDestroy.add((blockCollision));
                 }
-            }
+
         }
         if(!blocksToDestroy.isEmpty()){
 

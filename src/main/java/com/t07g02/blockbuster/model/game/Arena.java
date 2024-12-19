@@ -14,10 +14,10 @@ public class Arena{
     private int width;
     private int height;
     private Position position;
-    private List<Block> blocks;// = new ArrayList<Element>();
+    private List<Block> blocks;
     private List<BlockCollision> blockCollisions;
-    private Platform platform;// = new Platform(34, 40, 20);
-    private Ball ball; // = new Ball(34, 30);
+    private Platform platform;
+    private Ball ball;
     private int lifes;
 
     public Arena(int width, int height, int x, int y){
