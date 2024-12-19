@@ -20,9 +20,7 @@ public class MenuInstructionsController extends Controller<Menu> {
         if (key != null) {
             switch (key.getKeyType()) {
                 case KeyType.Enter:
-                    if (getModel().getCurrentEntry()==VOLTAR) {
-                        game.setState(new MenuInitialState(new MenuInitial()));
-                    }
+                    game.setState(new MenuInitialState(new MenuInitial()));
                     break;
 
                 case KeyType.EOF:

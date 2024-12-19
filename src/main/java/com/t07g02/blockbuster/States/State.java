@@ -38,10 +38,7 @@ public abstract class State<T>{
      }
 
      public void step(Game game, Screen screen, long time) throws IOException {
-          if(controller.isVisible()){
-               viewer.draw(screen);
-          }
-
+          viewer.draw(screen);
           controller.step(game, getNextAction(screen),time);
      }
 }
