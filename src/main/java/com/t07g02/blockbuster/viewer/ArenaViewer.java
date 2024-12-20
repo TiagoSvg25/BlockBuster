@@ -17,6 +17,7 @@ public class ArenaViewer extends Viewer<Arena>{
     public ArenaViewer(Arena model) {
         super(model);
     }
+
     private void drawArenaBorder(Screen screen, Arena model) {
         int x = model.getPosition().getX()-1;
         int y = model.getPosition().getY()-1;

@@ -20,12 +20,21 @@ public class PlatformControllerTest {
 
     @BeforeEach
     public void setup(){
-        arena = new Arena(77,45,10,5);
+        arena = new Arena(77,45,0,0);
         game = Mockito.mock(Game.class);
         time = 20;
         platform = new Platform(20,10,20);
         arena.setPlatform(platform);
         platformController = new PlatformController(arena);
+    }
+
+    @Test
+    public void platformNullMovement(){
+        platformController.step(game,null,time);
+        Position expected = new Position(20,10);
+        Position actual = platform.getPosition();
+
+        Assertions.assertTrue(actual.equals(expected));
     }
 
     @Test
@@ -47,7 +56,28 @@ public class PlatformControllerTest {
     }
 
     @Test
-    public void platformLeftMovementArenaBound(){
-        
+    public void platformRightMovementArenaBound(){
+        KeyStroke key = new KeyStroke(KeyType.ArrowRight);
+        platform = new Platform(67,9,10);
+        arena.setPlatform(platform);
+        platformController.step(game,key,time);
+        Position expected = new Position(67,9);
+        Position actual = platform.getPosition();
+
+        Assertions.assertTrue(actual.equals(expected));
     }
+
+    @Test
+    public void platformLefttMovementArenaBound(){
+        KeyStroke key = new KeyStroke(KeyType.ArrowLeft);
+        platform = new Platform(0,9,10);
+        arena.setPlatform(platform);
+        platformController.step(game,key,time);
+        Position expected = new Position(0,9);
+        Position actual = platform.getPosition();
+
+        Assertions.assertTrue(actual.equals(expected));
+    }
+
+
 }
