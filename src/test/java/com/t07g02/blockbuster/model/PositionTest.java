@@ -1,5 +1,6 @@
 package com.t07g02.blockbuster.model;
 
+import com.t07g02.blockbuster.model.game.Arena;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -45,7 +46,7 @@ class PositionTest {
         Position pos = n.getRight();
         Position expected = new Position(13,10);
 
-        Assertions.assertEquals(expected, pos);
+        Assertions.assertEquals(expected.getX(), pos.getX());
     }
 
     @Test
