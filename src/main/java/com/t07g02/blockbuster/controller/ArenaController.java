@@ -20,6 +20,13 @@ public class ArenaController extends Controller<Arena>{
         this.gameplayController = new GameplayController(model);
     }
 
+    public ArenaController(Arena model, BallController ballController, PlatformController platformController, GameplayController gameplayController) {
+        super(model);
+        this.ballController = ballController;
+        this.platformController = platformController;
+        this.gameplayController = gameplayController;
+    }
+
     @Override
     public void step(Game game, KeyStroke key, long time) {
         if (key == null){

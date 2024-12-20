@@ -2,9 +2,12 @@ package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
 
+import com.t07g02.blockbuster.States.menuState.MenuLoserState;
+import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Platform;
+import com.t07g02.blockbuster.model.menu.MenuLoser;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -112,14 +115,36 @@ public class BallControllerTest {
         Assertions.assertEquals(0,ball.getPosition().getY());
     }
     @Test
-    public void boundsCollisionBottom(){
+    public void boundsCollisionBottomGrace(){
         ball.setVelocity_x(0);
         ball.setVelocity_y(1);
         ball.setPosition(20,arena.getHeight()+arena.getPosition().getY()-2);
         int expectedLifes = arena.getLifes()-1;
-        ballController.step(game,null,time);
+        ballController.step(game,null,time); time+=30;
 
         Assertions.assertEquals(expectedLifes, arena.getLifes());
+        ball = arena.getBall();
+        ballController.step(game, null, time); time+=30;
+        Assertions.assertEquals(ball.getPosition(),new Position(20, 8));
+        platform.setPosition(20,10);
+        ballController.step(game, null, time); time+=(ballController.getGraceTime()-(30+30));
+        Assertions.assertEquals(ball.getPosition(),new Position(30,8));
 
+        ballController.step(game,null,time);
+        Assertions.assertEquals(9, ball.getPosition().getY());
+    }
+    @Test
+    public void boundsCollisionBottomLoser(){
+        arena.setLifes(1);
+        Game game = Mockito.mock(Game.class);
+        MenuLoserState menuLoserState = new MenuLoserState(new MenuLoser());
+        Mockito.when(game.getState()).thenReturn(menuLoserState);
+        ball.setVelocity_x(0);
+        ball.setVelocity_y(1);
+        ball.setPosition(20,arena.getHeight()+arena.getPosition().getY()-2);
+        ballController.step(game, null, time);
+        time += 30;
+        Assertions.assertEquals(0, arena.getLifes());
+        Assertions.assertEquals(game.getState().getClass(), MenuLoserState.class);
     }
 }

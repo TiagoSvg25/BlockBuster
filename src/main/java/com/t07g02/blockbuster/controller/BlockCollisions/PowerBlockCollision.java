@@ -12,6 +12,6 @@ public class PowerBlockCollision extends BlockCollision{
     public void destroy() {
         destroyable = true;
         model.getBall().setPowerBall(true);
-        model.getBall().powerTimeStart = System.currentTimeMillis();
+        model.getBall().setPowerTimeStart(System.currentTimeMillis());
     }
 }
