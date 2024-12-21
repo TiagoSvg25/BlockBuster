@@ -41,8 +41,8 @@ public class BallController extends Controller<Arena> {
         if(ball.isPowerBall() && ball.isPowerBallFlag()){
             ball.setPowerBallFlag(false);
         }
-        if (ball.powerTimeStart > 0 && (time - ball.powerTimeStart >= powerTime)) {
-            ball.powerTimeStart = -1;
+        if (ball.getPowerTimeStart() > 0 && (time - ball.getPowerTimeStart() >= powerTime)) {
+            ball.setPowerTimeStart(-1);
             ball.setPowerBall(false);
             ball.setPowerBallFlag(true);
         }
@@ -53,7 +53,7 @@ public class BallController extends Controller<Arena> {
             Position nextPosition = new Position(ball.getPosition().getX() + ball.getVelocity_x(),ball.getPosition().getY() + ball.getVelocity_y());
             correctSetPosition(nextPosition);
             platformCollision();
-            boundsCollision(game);
+            boundsCollision(game,time);
             timing = time;
         }
     }
@@ -105,7 +105,7 @@ public class BallController extends Controller<Arena> {
         }
     }
 
-    private void boundsCollision(Game game) {
+    private void boundsCollision(Game game, long time) {
         Ball ball = getModel().getBall();
         int ballX = ball.getPosition().getX()+ ball.getVelocity_x();
         int ballY = ball.getPosition().getY()+ ball.getVelocity_y();
@@ -123,7 +123,7 @@ public class BallController extends Controller<Arena> {
             }
             else {
                 getModel().setBall(new Ball(leftBound+getModel().getWidth()/2,  upperBound+ getModel().getHeight()-12));
-                gracetimeStart = System.currentTimeMillis();
+                gracetimeStart = time;
             }
         }
 
@@ -142,4 +142,11 @@ public class BallController extends Controller<Arena> {
         }
     }
 
+    public long getPowerTime() {
+        return powerTime;
+    }
+
+    public int getGraceTime() {
+        return graceTime;
+    }
 }

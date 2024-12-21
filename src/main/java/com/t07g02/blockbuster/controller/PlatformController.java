@@ -15,7 +15,9 @@ public class PlatformController extends Controller<Arena>{
     public void step(Game game, KeyStroke key, long time) {
         int leftBound = getModel().getPosition().getX();
         int rightBound = getModel().getPosition().getX()+getModel().getWidth();
-        if (key.getKeyType() != null) {
+        if (key == null) return;
+
+        else if (key.getKeyType() != null) {
 
             if (key.getKeyType() == KeyType.ArrowLeft) {
                 Position actualPosition = getModel().getPlatform().getPosition();

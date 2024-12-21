@@ -6,7 +6,7 @@ public class Ball extends Element {
     private int velocity_y;
     private double velocity_mod;
     private boolean powerBall;
-    public long powerTimeStart;
+    private long powerTimeStart;
     private boolean powerBallFlag;
     public Ball(int pos_x,int pos_y){
         super(pos_x,pos_y);
@@ -57,5 +57,13 @@ public class Ball extends Element {
 
     public void setPowerBallFlag(boolean powerBallFlag) {
         this.powerBallFlag = powerBallFlag;
+    }
+
+    public long getPowerTimeStart() {
+        return powerTimeStart;
+    }
+
+    public void setPowerTimeStart(long powerTimeStart) {
+        this.powerTimeStart = powerTimeStart;
     }
 }
