@@ -1,24 +1,57 @@
 # BlockBuster
 
-**BlockBuster** é um jogo inspirado no clássico **BreakOut**. A dinâmica principal do jogo gira em torno de três objetos essenciais:
+**BlockBuster** é um jogo inspirado no clássico **BreakOut**.
 
-- **Plataforma**: move-se horizontalmente e é controlada pelo jogador.
-- **Blocos**: são destruídos ao serem atingidos.
-- **Bola**: move-se constantemente numa trajetória linear.
 
-O objetivo principal é destruir todos os blocos, movimentando a plataforma de maneira que a bola não atinja a parte inferior do ecrã. O jogo termina quando todos os blocos são eliminados ou todas as bolas são perdidas.
+O objetivo do jogo consiste em destruir todos os blocos com uma bola. Quando começa o jogo, o jogador possui 2 vidas. Para alterar a direção da bola e fazê-la atingir os blocos, existe uma plataforma que pode ser movida através das setas do computador. Entre os blocos existem blocos especiais que possuem características que tornam o jogo mais interessante. Perde-se o jogo quando a bola colide com o limite inferior da Arena e se esgotam as vidas.
 
 ---
 
 ## Funcionalidades
 
-### Menu Inicial
-O jogo começa com um menu inicial que oferece as seguintes opções:
-- **Jogar**: abre-se a área de jogo.
-- **Instruções**: exibe as regras e dinâmicas do jogo.
-- **Sair**: encerra o jogo.
+### Menus conectados
+O jogo possui vários menus, nos quais o utilizador pode navegar , desde, ler as instruções até iniciar o jogo. Para além disso, o utilizador consegue pausar o jogo abrindo um menu pausa que permite reiniciar o jogo, continuar e até sair para o menu inicial.
+#### Menu Inicial
 
-<img src="src/main/resources/MENU%20INICIAL.png" alt="drawing" width="300"/>
+<img src="src/main/resources/docs/ImagensMenu/menuinicial.png" alt="drawing" width="300"/>
+
+#### Menu de Instruções
+
+<img src="src/main/resources/docs/ImagensMenu/menuinstrucoes.png" alt="drawing" width="300"/>
+
+#### Menu Pausa
+
+<img src="src/main/resources/docs/ImagensMenu/menupausa.png" alt="drawing" width="300"/>
+
+#### Menu Perdeste
+
+<img src="src/main/resources/docs/ImagensMenu/menuperdeste.png" alt="drawing" width="300"/>
+
+#### Menu Ganhaste
+
+<img src="src/main/resources/docs/ImagensMenu/menuganhaste.png" alt="drawing" width="300"/>
+
+### Inputs de Teclado
+
+O único método de interação entre o utilizador e o jogo é o teclado. As setas do teclado são usadas para navegar nos menus e para mover a plataforma.
+
+### Movimento da bola
+ 
+A bola movimenta-se sem qualquer input. O movimento é alterado quando colide com algum objeto ou limite, alterando apenas a sua direção e/ou sentido.
+
+### Colisão da bola
+
+Ao atingir um bloco, a bola destrói-o.
+
+### Características dos Blocos
+
+A colisão da bola com os diferentes tipos de blocos causa diferentes comportamentos.
+
+- #### Bloco Resistente
+- #### Bloco Explosivo
+- #### Bloco Vertical
+- #### Bloco Vida
+- #### Bloco Power
 
 ### Jogo
 - Ao iniciar o jogo, uma grelha aleatória de blocos é gerada no topo do ecrã, enquanto a plataforma e a bola aparecem na zona inferior.
