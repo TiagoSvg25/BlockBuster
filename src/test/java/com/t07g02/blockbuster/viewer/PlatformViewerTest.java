@@ -29,6 +29,6 @@ public class PlatformViewerTest {
         PlatformViewer platformViewer = new PlatformViewer();
         platformViewer.draw(platform,screen);
 
-        Mockito.verify(graphics,Mockito.times(1)).putString(10,10," ".repeat(20));
+        Mockito.verify(graphics,Mockito.times(1)).putString(10,10," ".repeat(platform.getSpace_size()));
     }
 }

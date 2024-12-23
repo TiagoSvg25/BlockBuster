@@ -153,7 +153,7 @@ Model, e, consequentemente alteram o View).
 - **Contexto de utilização**: É fundamental que o joagador consiga alternar entre os diversos menus e o jogo em si. 
 
 
-- **Padrão de desenho**: Este design permite que um objeto altere o seu comportamento quando o seu estado interno muda.
+- **Padrão de desenho**: Este padrão permite que um objeto altere o seu comportamento quando o seu estado interno muda.
 
 
 - **Implementação**: Criamos uma classe distinta para cada estado. Cada menu tem o seu estado, assim como a arena.
@@ -172,7 +172,7 @@ Model, e, consequentemente alteram o View).
 - **Padrão de desenho**: Este padrão fornece uma metodologia para criar objetos numa superclasse, permitindo que as subclasses alterem o tipo de objetos que serão criados.
 
 
-- **Implementação**: Criamos a superclasse State<T>, com os métodos "getController" e "getViewer" que ao serem chamados pelas subclasses criam um controller e um viewer do tipo a que devem estar associados.
+- **Implementação**: Criamos a superclasse "State\<T>", com os métodos "getController" e "getViewer" que ao serem chamados pelas subclasses criam um controller e um viewer do tipo a que devem estar associados.
 
 
 -  **Consequência**: Respeita o Princípio da Responsabilidade Única e Open/Closed. Facilita a crição correta dos viewer e controllers.
@@ -219,7 +219,7 @@ Da mesma forma, nos testes de mutação, nem todas as mutações no código são
 - **Atributos longos**: Em alguns casos foi omitido o uso de variáveis, o que causou uma menor legibilidade no nosso código (por exemplo, na classe "ArenaBuilder", "arena.setPlatform(new Platform(getArena().getPosition().getX()+getArena().getWidth()/2-platSize/2, getArena().getPosition().getY()+ getArena().getHeight()-5, platSize))").
 - **Dados duplicados**: Na construção da classe "Arena" são inicializados dois arrays ("blockCollisions" e "blocks"), com informação duplicada de cada bloco, 
 visto que cada "BlockCollision" já contém uma instância de um objeto "Block". Esta foi a forma mais simples que encontramos para impedir 
-que ao destruir um bloco especial (vertical e explosivo), 
+que ao destruir um bloco especial (vertical ou explosivo), 
 não ocorresse uma "NullPointerException", uma vez que, ao ser eliminado, a informação de que seria necessário eliminar outros blocos também era perdida.
 
 ---
