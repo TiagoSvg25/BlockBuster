@@ -1,4 +1,4 @@
-package com.t07g02.blockbuster.view;
+package com.t07g02.blockbuster.viewer;
 
 
 import com.googlecode.lanterna.Symbols;
@@ -6,7 +6,6 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.t07g02.blockbuster.model.game.elements.Ball;
-import com.t07g02.blockbuster.viewer.BallViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

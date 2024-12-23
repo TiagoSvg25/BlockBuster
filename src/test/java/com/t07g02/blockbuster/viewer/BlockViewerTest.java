@@ -1,4 +1,4 @@
-package com.t07g02.blockbuster.view;
+package com.t07g02.blockbuster.viewer;
 
 import com.googlecode.lanterna.TextColor;
 import com.t07g02.blockbuster.model.game.elements.*;

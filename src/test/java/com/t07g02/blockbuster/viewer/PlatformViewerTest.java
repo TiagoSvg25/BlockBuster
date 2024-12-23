@@ -1,15 +1,14 @@
-package com.t07g02.blockbuster.view;
+package com.t07g02.blockbuster.viewer;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.elements.Platform;
-import com.t07g02.blockbuster.viewer.PlatformViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-public class PlataformViewerTest {
+public class PlatformViewerTest {
     private Platform platform;
     private TextGraphics graphics;
     private Screen screen;
