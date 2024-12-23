@@ -1,6 +1,6 @@
 package com.t07g02.blockbuster.model;
 
-import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
+import com.t07g02.blockbuster.model.game.elements.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Block;

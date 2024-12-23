@@ -3,7 +3,7 @@ package com.t07g02.blockbuster.controller;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t07g02.blockbuster.Game;
 import com.t07g02.blockbuster.States.menuState.MenuWinnerState;
-import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
+import com.t07g02.blockbuster.model.game.elements.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Ball;

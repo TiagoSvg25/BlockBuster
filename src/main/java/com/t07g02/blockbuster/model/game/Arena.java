@@ -1,10 +1,9 @@
 package com.t07g02.blockbuster.model.game;
 
-import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
+import com.t07g02.blockbuster.model.game.elements.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.game.elements.Block;
-import com.t07g02.blockbuster.model.game.elements.Element;
 import com.t07g02.blockbuster.model.game.elements.Platform;
 
 import java.util.ArrayList;

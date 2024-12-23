@@ -1,0 +1,192 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MenuWinnerViewer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.t07g02.blockbuster.viewer.menuViewer</a>
+</div>
+
+<h1>Coverage Summary for Class: MenuWinnerViewer (com.t07g02.blockbuster.viewer.menuViewer)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MenuWinnerViewer</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (1/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    4.3%
+  </span>
+  <span class="absValue">
+    (1/23)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.t07g02.blockbuster.viewer.menuViewer;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;import com.googlecode.lanterna.graphics.TextGraphics;
+&nbsp;import com.t07g02.blockbuster.model.menu.Menu;
+&nbsp;import com.t07g02.blockbuster.model.menu.MenuFinal;
+&nbsp;
+&nbsp;public class MenuWinnerViewer extends MenuFinalViewer{
+&nbsp;    public MenuWinnerViewer(MenuFinal model) {
+<b class="fc">&nbsp;        super(model);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void drawTitle(TextGraphics graphics) {
+<b class="nc">&nbsp;        graphics.setForegroundColor(TextColor.Factory.fromString(&quot;#00FFFF&quot;));</b>
+<b class="nc">&nbsp;        drawAscii(graphics, getModel().titlePosition.getX()+10, getModel().titlePosition.getY());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    protected void drawAscii(TextGraphics graphics, int x, int y) {
+<b class="nc">&nbsp;        graphics.setForegroundColor(TextColor.Factory.fromString(&quot;#00BFFF&quot;));</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        String[] art = {</b>
+&nbsp;                &quot;   _____                   _                     _              _  &quot;,
+&nbsp;                &quot;  / ____|                 | |                   | |            | | &quot;,
+&nbsp;                &quot; | |  __    __ _   _ __   | |__     __ _   ___  | |_    ___    | | &quot;,
+&nbsp;                &quot; | | |_ |  / _` | | &#39;_ \\  | &#39;_ \\   / _` | / __| | __|  / _ \\   | | &quot;,
+&nbsp;                &quot; | |__| | | (_| | | | | | | | | | | (_| | \\__ \\ | |_  |  __/   |_| &quot;,
+&nbsp;                &quot;  \\_____|  \\__,_| |_| |_| |_| |_|  \\__,_| |___/  \\__|  \\___|   (_) &quot;,
+&nbsp;                &quot;                                                                   &quot;,
+&nbsp;                &quot;                                                                   &quot;
+&nbsp;        };
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; art.length; i++) {</b>
+<b class="nc">&nbsp;            graphics.putString(x, y + i, art[i]);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void drawMenuEntries(TextGraphics graphics, Menu model) {
+&nbsp;        int x, y;
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; model.getNumberEntries(); i++) {</b>
+<b class="nc">&nbsp;            x = model.entriesPosition.getX();</b>
+<b class="nc">&nbsp;            y = model.entriesPosition.getY() + 4*i;</b>
+&nbsp;
+<b class="nc">&nbsp;            switch (i) {</b>
+&nbsp;                case 0:
+<b class="nc">&nbsp;                    x += 2;</b>
+&nbsp;                    break;
+&nbsp;                case 1:
+&nbsp;                    break;
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            String color = model.isSelected(i) ? &quot;#FFD700&quot; : &quot;#FFFFFF&quot;;</b>
+<b class="nc">&nbsp;            String blockColor = &quot;#FFD700&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;            drawSingleEntry(graphics, x, y, model.getEntry(i), color);</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y - 1, &quot;╔══════════════╗&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y, &quot;║&quot;);</b>
+<b class="nc">&nbsp;            graphics.putString(55, y, &quot;║&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(color));</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y + 1, &quot;╚══════════════╝&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-22 21:05</div>
+</div>
+</body>
+</html>

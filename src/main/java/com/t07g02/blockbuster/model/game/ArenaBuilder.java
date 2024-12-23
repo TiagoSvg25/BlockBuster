@@ -1,15 +1,13 @@
 package com.t07g02.blockbuster.model.game;
 
-import com.t07g02.blockbuster.controller.BlockCollisions.*;
 import com.t07g02.blockbuster.model.game.elements.*;
+import com.t07g02.blockbuster.model.game.elements.BlockCollisions.*;
 
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Random;
 
 public class ArenaBuilder {

@@ -1,10 +1,10 @@
 package com.t07g02.blockbuster.controller;
 
 import com.t07g02.blockbuster.Game;
-import com.t07g02.blockbuster.controller.BlockCollisions.*;
 import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.*;
+import com.t07g02.blockbuster.model.game.elements.BlockCollisions.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

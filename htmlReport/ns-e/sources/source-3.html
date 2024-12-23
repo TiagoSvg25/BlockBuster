@@ -1,0 +1,178 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MenuInstructionsViewer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.t07g02.blockbuster.viewer.menuViewer</a>
+</div>
+
+<h1>Coverage Summary for Class: MenuInstructionsViewer (com.t07g02.blockbuster.viewer.menuViewer)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MenuInstructionsViewer</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (1/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    5%
+  </span>
+  <span class="absValue">
+    (1/20)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.t07g02.blockbuster.viewer.menuViewer;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.TextColor;
+&nbsp;import com.googlecode.lanterna.graphics.TextGraphics;
+&nbsp;import com.t07g02.blockbuster.model.menu.Menu;
+&nbsp;import com.t07g02.blockbuster.model.menu.MenuInstructions;
+&nbsp;
+&nbsp;public class MenuInstructionsViewer extends MenuViewer {
+&nbsp;    public MenuInstructionsViewer(MenuInstructions model) {
+<b class="fc">&nbsp;        super(model);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected void drawTitle(TextGraphics graphics) {
+<b class="nc">&nbsp;        graphics.setForegroundColor(TextColor.Factory.fromString(&quot;#FFFFFF&quot;));</b>
+<b class="nc">&nbsp;        graphics.putString(getModel().titlePosition.getX()+18, getModel().titlePosition.getY(), &quot;Instruções do Jogo:&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        String[] instructions = {</b>
+&nbsp;                &quot;&quot;,
+&nbsp;                &quot;1. Utilize as setas do teclado para mover a plataforma.&quot;,
+&nbsp;                &quot;&quot;,
+&nbsp;                &quot;2. Destrua os blocos e evite que a bola caia.&quot;,
+&nbsp;                &quot;&quot;,
+&nbsp;                &quot;3. Aproveite os blocos especiais para ganhar vantagens.&quot;
+&nbsp;        };
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; instructions.length; i++) {</b>
+<b class="nc">&nbsp;            graphics.putString(getModel().titlePosition.getX(), getModel().titlePosition.getY() + 2 + i, instructions[i]);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void drawMenuEntries(TextGraphics graphics, Menu model) {
+&nbsp;        int x, y;
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; model.getNumberEntries(); i++) {</b>
+<b class="nc">&nbsp;            x = model.entriesPosition.getX();</b>
+<b class="nc">&nbsp;            y = model.entriesPosition.getY() + 4*i;</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;            String color = model.isSelected(i) ? &quot;#FFD700&quot; : &quot;#FFFFFF&quot;;</b>
+<b class="nc">&nbsp;            String blockColor = &quot;#FFD700&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;            drawSingleEntry(graphics, x, y, model.getEntry(i), color);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y - 1, &quot;╔══════════════╗&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y, &quot;║&quot;);</b>
+<b class="nc">&nbsp;            graphics.putString(55, y, &quot;║&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(color));</b>
+&nbsp;
+<b class="nc">&nbsp;            graphics.setForegroundColor(TextColor.Factory.fromString(blockColor));</b>
+<b class="nc">&nbsp;            graphics.putString(40, y + 1, &quot;╚══════════════╝&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;}
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-22 21:05</div>
+</div>
+</body>
+</html>
