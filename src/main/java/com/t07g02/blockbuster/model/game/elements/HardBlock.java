@@ -1,20 +1,45 @@
 package com.t07g02.blockbuster.model.game.elements;
 
-public class HardBlock extends Block{
-    private int hits;
+import java.util.ArrayList;
+import java.util.Arrays;
 
+public class HardBlock extends Block{
+    private ArrayList<String> skin = new ArrayList<>(Arrays.asList(
+            "|‾‾‾‾‾‾‾‾‾|",
+            "|‾‾‾‾|̲̲̲̲|",
+            "|̲̲̲̲̲̲̲̲̲|"));
+    private ArrayList<String> destroyedSkin = new ArrayList<>(Arrays.asList(
+            "|_/‾\\_/‾\\_|",
+            "|‾\\_/‾‾\\_/|",
+            "|_/‾‾‾\\_/‾|"));
+    private String foregroundColor = "#808080";
+    private String backgroundColor = "#c5c5c5";
     public HardBlock(int x, int y) {
         super(x,y);
-        this.hits = 0;
+        this.lifes = 2;
+
+    }
+
+
+
+
+    @Override
+    public ArrayList<String> getSkin() {
+        if(lifes > 1){
+            return skin;
+        }
+        else{
+            return destroyedSkin;
+        }
     }
 
     @Override
-    public void hit(){
-        hits++;
+    public String getBackgroundColor() {
+        return backgroundColor;
     }
 
     @Override
-    public boolean isDestroyed() {
-        return hits >= 2;
+    public String getForegroundColor() {
+        return foregroundColor;
     }
 }

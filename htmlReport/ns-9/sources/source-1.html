@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Arena</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.t07g02.blockbuster.model.game</a>
+</div>
+
+<h1>Coverage Summary for Class: Arena (com.t07g02.blockbuster.model.game)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Arena</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (19/19)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$0VjfI2wc</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$1z81Rs9J</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$64GoBAPd</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$7QlEE1OB</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$eH2bGEIi</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$fwlgLj8L</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$iQujkzxU</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$lYGp9wvV</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$nUJ5l9B9</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$O0ngISnH</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$PaoLfi02</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$uC2e9WoV</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$v2ZBl3cy</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$VRW8hgBZ</td>
+  </tr>
+  <tr>
+    <td class="name">Arena$MockitoMock$1276225363$auxiliary$yb1EPCPk</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (19/19)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.t07g02.blockbuster.model.game;
+&nbsp;
+&nbsp;import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
+&nbsp;import com.t07g02.blockbuster.model.Position;
+&nbsp;import com.t07g02.blockbuster.model.game.elements.Ball;
+&nbsp;import com.t07g02.blockbuster.model.game.elements.Block;
+&nbsp;import com.t07g02.blockbuster.model.game.elements.Element;
+&nbsp;import com.t07g02.blockbuster.model.game.elements.Platform;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class Arena{
+&nbsp;    private int width;
+&nbsp;    private int height;
+&nbsp;    private Position position;
+&nbsp;    private List&lt;Block&gt; blocks;
+&nbsp;    private List&lt;BlockCollision&gt; blockCollisions;
+&nbsp;    private Platform platform;
+&nbsp;    private Ball ball;
+&nbsp;    private int lifes;
+&nbsp;
+<b class="fc">&nbsp;    public Arena(int width, int height, int x, int y){</b>
+<b class="fc">&nbsp;        this.width = width;</b>
+<b class="fc">&nbsp;        this.height = height;</b>
+<b class="fc">&nbsp;        lifes = 2;</b>
+<b class="fc">&nbsp;        position = new Position(x,y);</b>
+<b class="fc">&nbsp;        blockCollisions = new ArrayList&lt;&gt;();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public List&lt;Block&gt; getBlocks(){
+<b class="fc">&nbsp;        return blocks;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Platform getPlatform(){
+<b class="fc">&nbsp;        return platform;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Ball getBall(){
+<b class="fc">&nbsp;        return ball;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getWidth() {
+<b class="fc">&nbsp;        return width;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getHeight() {
+<b class="fc">&nbsp;        return height;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setBlocks(List&lt;Block&gt; blocks) {
+<b class="fc">&nbsp;        this.blocks = blocks;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPlatform(Platform platform) {
+<b class="fc">&nbsp;        this.platform = platform;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setBall(Ball ball) {
+<b class="fc">&nbsp;        this.ball = ball;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getLifes() {
+<b class="fc">&nbsp;        return lifes;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLifes(int lifes) {
+<b class="fc">&nbsp;        this.lifes = lifes;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Position getPosition() {
+<b class="fc">&nbsp;        return position;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public List&lt;BlockCollision&gt; getBlockCollisions() {
+<b class="fc">&nbsp;        return blockCollisions;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setBlockCollisions(List&lt;BlockCollision&gt; blockCollisions) {
+<b class="fc">&nbsp;        this.blockCollisions = blockCollisions;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-22 21:05</div>
+</div>
+</body>
+</html>

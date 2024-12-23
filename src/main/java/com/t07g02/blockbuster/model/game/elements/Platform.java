@@ -1,9 +1,6 @@
 package com.t07g02.blockbuster.model.game.elements;
 
-import com.t07g02.blockbuster.model.Position;
-
 public class Platform extends Element{
-    private Position position;
     private final int space_size;
 
     public Platform(int x, int y, int space_size){
@@ -14,21 +11,6 @@ public class Platform extends Element{
     public int getSpace_size() {
         return space_size;
     }
-
-    public void moveLeft() {
-        if (position.getX() > 0) {
-            position.getLeft();
-        }
-    }
-
-
-    public void moveRight() {
-        if (position.getX() < (75 - space_size)) {
-            position.getRight();
-        }
-    }
-
-
 
 }
 

@@ -1,0 +1,289 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameplayController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.t07g02.blockbuster.controller</a>
+</div>
+
+<h1>Coverage Summary for Class: GameplayController (com.t07g02.blockbuster.controller)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameplayController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.5%
+  </span>
+  <span class="absValue">
+    (53/62)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (66/66)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$3ISInfDC</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$ezfFF3r8</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$K5FEAyEa</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$Q0aFhYWB</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$ZLfqMtUE</td>
+  </tr>
+  <tr>
+    <td class="name">GameplayController$MockitoMock$699081144$auxiliary$Zwhwp9Vj</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.5%
+  </span>
+  <span class="absValue">
+    (53/62)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (66/66)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.t07g02.blockbuster.controller;
+&nbsp;
+&nbsp;import com.googlecode.lanterna.input.KeyStroke;
+&nbsp;import com.t07g02.blockbuster.Game;
+&nbsp;import com.t07g02.blockbuster.States.menuState.MenuWinnerState;
+&nbsp;import com.t07g02.blockbuster.controller.BlockCollisions.BlockCollision;
+&nbsp;import com.t07g02.blockbuster.model.Position;
+&nbsp;import com.t07g02.blockbuster.model.game.Arena;
+&nbsp;import com.t07g02.blockbuster.model.game.elements.Ball;
+&nbsp;import com.t07g02.blockbuster.model.menu.MenuWinner;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;public class GameplayController extends Controller&lt;Arena&gt;{
+<b class="fc">&nbsp;    private final int VERTICAL = 0;</b>
+<b class="fc">&nbsp;    private final int HORIZONTAL = 1;</b>
+&nbsp;    private int speed;
+&nbsp;    private long timing;
+<b class="fc">&nbsp;    private ArrayList&lt;BlockCollision&gt; blocksToDestroy = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;    public GameplayController(Arena model) {
+<b class="fc">&nbsp;        super(model);</b>
+<b class="fc">&nbsp;        timing = 0;</b>
+<b class="fc">&nbsp;        speed = 21;</b>
+&nbsp;    }
+&nbsp;    @Override
+&nbsp;    public void step(Game game, KeyStroke key, long time) {
+&nbsp;
+<b class="fc">&nbsp;        if (time - timing &gt;= speed){</b>
+<b class="fc">&nbsp;            destroyOneBlock();</b>
+<b class="fc">&nbsp;            blocksCollision();</b>
+<b class="fc">&nbsp;            timing = time;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (getModel().getBlocks().isEmpty()) {</b>
+<b class="fc">&nbsp;            game.setState(new MenuWinnerState(new MenuWinner()));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    private void blocksCollision() {
+<b class="fc">&nbsp;        Position posBall = getModel().getBall().getPosition();</b>
+<b class="fc">&nbsp;        Ball ball = getModel().getBall();</b>
+&nbsp;
+<b class="fc">&nbsp;        for (BlockCollision blockCollision : getModel().getBlockCollisions()){</b>
+<b class="fc">&nbsp;            Position posBlock = blockCollision.getBlock().getPosition();</b>
+<b class="fc">&nbsp;            int inversion = checkCollision(posBall,posBlock);</b>
+<b class="fc">&nbsp;            if(inversion != -1){</b>
+<b class="fc">&nbsp;                boolean isPowerBall = ball.isPowerBall();</b>
+<b class="fc">&nbsp;                int blockLives = blockCollision.getBlock().getLifes();</b>
+&nbsp;
+<b class="pc">&nbsp;                if (!isPowerBall || blockLives &gt; 1) {</b>
+<b class="fc">&nbsp;                    deflectBall(inversion);</b>
+&nbsp;                }
+&nbsp;
+<b class="fc">&nbsp;                if (blockLives &lt;= 1) {</b>
+<b class="fc">&nbsp;                    blocksToDestroy.add(blockCollision);</b>
+&nbsp;                }
+&nbsp;                else {
+<b class="fc">&nbsp;                    blockCollision.destroy();</b>
+&nbsp;                }
+&nbsp;            }
+<b class="fc">&nbsp;            if(blockCollision.isDestroyable()){</b>
+<b class="fc">&nbsp;                blocksToDestroy.add(blockCollision);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public int checkCollision(Position currBall, Position posBlock) {
+<b class="fc">&nbsp;        Position prevBall = new Position(currBall.getX()-getModel().getBall().getVelocity_x(), currBall.getY()-getModel().getBall().getVelocity_y());</b>
+<b class="fc">&nbsp;        int blockLeft = posBlock.getX();</b>
+<b class="fc">&nbsp;        int blockRight = blockLeft + 10;</b>
+<b class="fc">&nbsp;        int blockTop = posBlock.getY();</b>
+<b class="fc">&nbsp;        int blockBottom = blockTop + 2;</b>
+&nbsp;
+<b class="fc">&nbsp;        if (prevBall.getY() &lt; blockTop &amp;&amp; currBall.getY() &gt;= blockTop &amp;&amp;</b>
+<b class="pc">&nbsp;            currBall.getX() &gt;= blockLeft &amp;&amp; currBall.getX() &lt;= blockRight) {</b>
+<b class="fc">&nbsp;            return VERTICAL;</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (prevBall.getY() &gt; blockBottom &amp;&amp; currBall.getY() &lt;= blockBottom &amp;&amp;</b>
+<b class="pc">&nbsp;            currBall.getX() &gt;= blockLeft &amp;&amp; currBall.getX() &lt;= blockRight) {</b>
+<b class="fc">&nbsp;            return VERTICAL;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        if (prevBall.getX() &lt; blockLeft &amp;&amp; currBall.getX() &gt;= blockLeft &amp;&amp;</b>
+<b class="pc">&nbsp;            currBall.getY() &gt;= blockTop &amp;&amp; currBall.getY() &lt;= blockBottom) {</b>
+<b class="fc">&nbsp;            return HORIZONTAL;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (prevBall.getX() &gt; blockRight &amp;&amp; currBall.getX() &lt;= blockRight &amp;&amp;</b>
+<b class="pc">&nbsp;            currBall.getY() &gt;= blockTop &amp;&amp; currBall.getY() &lt;= blockBottom) {</b>
+<b class="fc">&nbsp;            return HORIZONTAL;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        if (currBall.getX() &gt;= blockLeft &amp;&amp; currBall.getX() &lt;= blockRight &amp;&amp;</b>
+<b class="pc">&nbsp;            currBall.getY() &gt;= blockTop &amp;&amp; currBall.getY() &lt;= blockBottom) {</b>
+&nbsp;
+<b class="fc">&nbsp;            int distToLeft = Math.abs(currBall.getX() - blockLeft);</b>
+<b class="fc">&nbsp;            int distToRight = Math.abs(currBall.getX() - blockRight);</b>
+<b class="fc">&nbsp;            int distToTop = Math.abs(currBall.getY() - blockTop);</b>
+<b class="fc">&nbsp;            int distToBottom = Math.abs(currBall.getY() - blockBottom);</b>
+&nbsp;
+<b class="fc">&nbsp;            if (Math.min(distToTop, distToBottom) &lt; Math.min(distToLeft, distToRight)) {</b>
+<b class="fc">&nbsp;                return VERTICAL;</b>
+&nbsp;            } else {
+<b class="fc">&nbsp;                return HORIZONTAL;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return -1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void deflectBall(int inversion){
+<b class="fc">&nbsp;        Ball ball = getModel().getBall();</b>
+<b class="fc">&nbsp;        switch (inversion) {</b>
+&nbsp;            case VERTICAL:
+<b class="fc">&nbsp;                ball.setVelocity_y(-ball.getVelocity_y());</b>
+<b class="fc">&nbsp;                ball.setPosition(new Position(ball.getPosition().getX(),ball.getPosition().getY()+ ball.getVelocity_y()));</b>
+&nbsp;                break;
+&nbsp;            case HORIZONTAL:
+<b class="fc">&nbsp;                ball.setVelocity_x(-ball.getVelocity_x());</b>
+<b class="fc">&nbsp;                ball.setPosition(new Position(ball.getPosition().getX()+ ball.getVelocity_x(), ball.getPosition().getY()));</b>
+&nbsp;                break;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void destroyOneBlock(){
+<b class="fc">&nbsp;        if(!blocksToDestroy.isEmpty()){</b>
+<b class="fc">&nbsp;            BlockCollision blockToDelete = blocksToDestroy.get(0);</b>
+<b class="fc">&nbsp;            getModel().getBlocks().remove(blockToDelete.getBlock());</b>
+<b class="fc">&nbsp;            getModel().getBlockCollisions().remove(blockToDelete);</b>
+<b class="fc">&nbsp;            blockToDelete.destroy();</b>
+<b class="fc">&nbsp;            blocksToDestroy.remove(blockToDelete);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-22 21:05</div>
+</div>
+</body>
+</html>

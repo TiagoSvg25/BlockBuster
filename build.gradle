@@ -1,10 +1,16 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
+    id 'groovy'
 }
 
 application {
     mainClass.set("BlockBuster")
+}
+
+pitest {
+    junit5PluginVersion = '1.2.1'
 }
 
 group = 'com.t07g02.blockbuster'
@@ -16,6 +22,7 @@ repositories {
 
 dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
+    testImplementation 'net.jqwik:jqwik:1.5.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
     testImplementation 'org.mockito:mockito-core:3.7.7'
     implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.1'
@@ -24,5 +31,9 @@ dependencies {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform(
+            {
+                includeEngines ('junit-jupiter', 'jqwik')
+            }
+    )
 }

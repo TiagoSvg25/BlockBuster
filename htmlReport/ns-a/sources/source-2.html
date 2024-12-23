@@ -1,0 +1,206 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Block</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.t07g02.blockbuster.model.game.elements</a>
+</div>
+
+<h1>Coverage Summary for Class: Block (com.t07g02.blockbuster.model.game.elements)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Block</td>
+<td class="coverageStat">
+  <span class="percent">
+    55.6%
+  </span>
+  <span class="absValue">
+    (5/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69.2%
+  </span>
+  <span class="absValue">
+    (9/13)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$6isL0wvk</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$9N26Iwli</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$DBcR3J1W</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$EA62AzeZ</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$JuJjCrOd</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$KdXOQ5PT</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$M5DTC1JJ</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$MvJwAUPj</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$P8J7W6j6</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$rFP7ZgcB</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$x3PHnkFF</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$yEGJoJL6</td>
+  </tr>
+  <tr>
+    <td class="name">Block$MockitoMock$328098489$auxiliary$yIibZ7ti</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    55.6%
+  </span>
+  <span class="absValue">
+    (5/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69.2%
+  </span>
+  <span class="absValue">
+    (9/13)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.t07g02.blockbuster.model.game.elements;
+&nbsp;
+&nbsp;
+&nbsp;import com.t07g02.blockbuster.viewer.blockViewer.BlockViewer;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;public abstract class Block extends Element{
+<b class="fc">&nbsp;    protected int sizex = 11, sizey = 3;</b>
+&nbsp;    protected boolean destroyed;
+&nbsp;    protected BlockViewer blockViewer;
+&nbsp;    protected int lifes;
+<b class="fc">&nbsp;    protected ArrayList&lt;String&gt; skin = new ArrayList&lt;&gt;();</b>
+&nbsp;    protected String backgroundColor;
+&nbsp;    protected String foregroundColor;
+&nbsp;
+&nbsp;    public Block(int x, int y) {
+<b class="fc">&nbsp;        super(x, y);</b>
+<b class="fc">&nbsp;        this.destroyed = false;</b>
+<b class="fc">&nbsp;        this.lifes = 1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getSizeX() {
+<b class="fc">&nbsp;        return sizex;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getSizeY() {
+<b class="fc">&nbsp;        return sizey;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public BlockViewer getBlockViewer() {
+<b class="nc">&nbsp;        return blockViewer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public ArrayList&lt;String&gt; getSkin() {
+<b class="nc">&nbsp;        return skin;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getBackgroundColor() {
+<b class="nc">&nbsp;        return backgroundColor;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getForegroundColor() {
+<b class="nc">&nbsp;        return foregroundColor;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public int getLifes(){return lifes;};</b>
+&nbsp;
+&nbsp;    public void setLifes(int lifes) {
+<b class="fc">&nbsp;        this.lifes = lifes;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-12-22 21:05</div>
+</div>
+</body>
+</html>

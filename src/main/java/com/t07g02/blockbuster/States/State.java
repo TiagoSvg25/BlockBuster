@@ -10,8 +10,8 @@ import java.io.IOException;
 
 public abstract class State<T>{
      private final T model;
-     private final Controller<T> controller;
-     private final Viewer<T> viewer;
+     protected Controller<T> controller;
+     protected final Viewer<T> viewer;
 
      public State(T model){
           this.model = model;
@@ -26,18 +26,18 @@ public abstract class State<T>{
 
      public abstract Controller<T> getController();
 
+     public void setController(Controller<T> controller){
+          this.controller = controller;
+     }
+
      public abstract Viewer<T> getViewer();
 
      public KeyStroke getNextAction(Screen screen) throws IOException {
-         return screen.readInput();
+         return screen.pollInput();
      }
 
-     public void step(Game game, Screen screen) throws IOException {
+     public void step(Game game, Screen screen, long time) throws IOException {
           viewer.draw(screen);
-          KeyStroke key = getNextAction(screen);
-
-          if(key!=null){
-               controller.step(game, key);
-          }
+          controller.step(game, getNextAction(screen),time);
      }
 }

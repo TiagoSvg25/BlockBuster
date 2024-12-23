@@ -6,6 +6,7 @@ import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.viewer.ArenaViewer;
 import com.t07g02.blockbuster.viewer.Viewer;
 
+
 public class ArenaState extends State<Arena>{
 
     public ArenaState(Arena arena){
@@ -21,4 +22,5 @@ public class ArenaState extends State<Arena>{
     public Viewer<Arena> getViewer() {
         return new ArenaViewer(getModel());
     }
+
 }
