@@ -118,7 +118,7 @@ public class BallControllerTest {
     public void boundsCollisionBottomGrace(){
         ball.setVelocity_x(0);
         ball.setVelocity_y(1);
-        ball.setPosition(20,arena.getHeight()+arena.getPosition().getY()-2);
+        ball.setPosition(20,arena.getHeight()+arena.getPosition().getY()-2);  //-2 porque é dado um step na função correctPosition() e outro (imaginário) na função boundsCollision()
         int expectedLifes = arena.getLifes()-1;
         ballController.step(game,null,time); time+=30;
 

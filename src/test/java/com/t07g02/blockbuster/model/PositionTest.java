@@ -46,7 +46,7 @@ class PositionTest {
         Position pos = n.getRight();
         Position expected = new Position(13,10);
 
-        Assertions.assertEquals(expected.getX(), pos.getX());
+        Assertions.assertEquals(expected, pos);
     }
 
     @Test

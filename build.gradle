@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'application'
     id 'info.solidsoft.pitest' version '1.15.0'
+    id 'groovy'
 }
 
 application {
@@ -9,7 +10,7 @@ application {
 }
 
 pitest {
-    junit5PluginVersion = '1.0.0'
+    junit5PluginVersion = '1.2.1'
 }
 
 group = 'com.t07g02.blockbuster'
