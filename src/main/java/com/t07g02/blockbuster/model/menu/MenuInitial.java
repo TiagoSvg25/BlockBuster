@@ -3,7 +3,6 @@ package com.t07g02.blockbuster.model.menu;
 import com.t07g02.blockbuster.model.Position;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class MenuInitial extends Menu{
 

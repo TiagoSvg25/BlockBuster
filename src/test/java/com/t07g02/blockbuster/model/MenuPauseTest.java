@@ -1,7 +1,6 @@
 package com.t07g02.blockbuster.model;
 
 import com.t07g02.blockbuster.model.menu.Menu;
-import com.t07g02.blockbuster.model.menu.MenuInitial;
 import com.t07g02.blockbuster.model.menu.MenuPause;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

@@ -3,7 +3,6 @@ package com.t07g02.blockbuster.model.game.elements.BlockCollisions;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.Block;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public abstract class BlockCollision {

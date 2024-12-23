@@ -12,7 +12,6 @@ public abstract class State<T>{
      private final T model;
      protected Controller<T> controller;
      protected final Viewer<T> viewer;
-     private KeyStroke nextAction;
 
      public State(T model){
           this.model = model;

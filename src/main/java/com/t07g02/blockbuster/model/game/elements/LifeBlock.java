@@ -2,7 +2,6 @@ package com.t07g02.blockbuster.model.game.elements;
 
 import com.googlecode.lanterna.Symbols;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 

@@ -1,6 +1,5 @@
 package com.t07g02.blockbuster.model;
 
-import com.t07g02.blockbuster.model.game.Arena;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,6 @@
 package com.t07g02.blockbuster.viewer;
 
 import com.googlecode.lanterna.Symbols;
-import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t07g02.blockbuster.model.game.Arena;

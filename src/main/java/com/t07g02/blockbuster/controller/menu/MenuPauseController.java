@@ -17,7 +17,7 @@ import java.io.IOException;
 public class MenuPauseController extends Controller<Menu> {
     private static Arena pausedArena;
     private static Controller<Arena> pausedController;
-    private final int SAIR = 2,  RECOMECAR = 1, CONTINUAR = 0;
+    private final int MENUINICIAL = 2,  RECOMECAR = 1, CONTINUAR = 0;
 
     public MenuPauseController(MenuPause model) {
         super(model);
@@ -39,7 +39,7 @@ public class MenuPauseController extends Controller<Menu> {
                     getModel().nextEntry();
                     break;
                 case KeyType.Enter:
-                    if (getModel().getCurrentEntry()==SAIR) {
+                    if (getModel().getCurrentEntry()==MENUINICIAL) {
                         game.setState(new MenuInitialState(new MenuInitial()));
                     }
 

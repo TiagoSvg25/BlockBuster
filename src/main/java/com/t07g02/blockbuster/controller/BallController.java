@@ -9,8 +9,6 @@ import com.t07g02.blockbuster.model.game.elements.Ball;
 import com.t07g02.blockbuster.model.menu.MenuLoser;
 
 public class BallController extends Controller<Arena> {
-    private final int VERTICAL = 0;
-    private final int HORIZONTAL = 1;
     private long timing;
     private int speed;
     private int graceTime;
@@ -140,10 +138,6 @@ public class BallController extends Controller<Arena> {
             ball.setPosition(ball.getPosition().getX(), upperBound);
             ball.setVelocity_y(-ball.getVelocity_y());
         }
-    }
-
-    public long getPowerTime() {
-        return powerTime;
     }
 
     public int getGraceTime() {

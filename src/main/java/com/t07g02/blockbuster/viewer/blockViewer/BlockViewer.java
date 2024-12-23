@@ -3,9 +3,7 @@ package com.t07g02.blockbuster.viewer.blockViewer;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.t07g02.blockbuster.model.game.elements.Block;
-import com.t07g02.blockbuster.model.game.elements.Element;
 import com.googlecode.lanterna.screen.Screen;
-import com.t07g02.blockbuster.viewer.ElementViewer;
 
 public class BlockViewer {
 

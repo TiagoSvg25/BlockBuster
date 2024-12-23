@@ -5,15 +5,10 @@ import com.googlecode.lanterna.Symbols;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
-import com.t07g02.blockbuster.model.Position;
 import com.t07g02.blockbuster.model.game.elements.Ball;
-import com.t07g02.blockbuster.model.game.elements.Element;
 import com.t07g02.blockbuster.viewer.BallViewer;
-import net.jqwik.api.lifecycle.BeforeProperty;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
 import org.mockito.Mockito;
 
 public class BallViewerTest {

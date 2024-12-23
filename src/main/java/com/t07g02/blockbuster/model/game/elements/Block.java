@@ -1,14 +1,11 @@
 package com.t07g02.blockbuster.model.game.elements;
 
 
-import com.t07g02.blockbuster.viewer.blockViewer.BlockViewer;
-
 import java.util.ArrayList;
 
 public abstract class Block extends Element{
     protected int sizex = 11, sizey = 3;
     protected boolean destroyed;
-    protected BlockViewer blockViewer;
     protected int lifes;
     protected ArrayList<String> skin = new ArrayList<>();
     protected String backgroundColor;
@@ -27,11 +24,6 @@ public abstract class Block extends Element{
     public int getSizeY() {
         return sizey;
     }
-
-    public BlockViewer getBlockViewer() {
-        return blockViewer;
-    }
-
 
     public ArrayList<String> getSkin() {
         return skin;

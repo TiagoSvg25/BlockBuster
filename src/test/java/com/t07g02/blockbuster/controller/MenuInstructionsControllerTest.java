@@ -64,14 +64,4 @@ public class MenuInstructionsControllerTest {
         Mockito.verifyNoInteractions(game);
     }
 
-/*    @Test
-    void stepEnterTest() {
-        Mockito.when(menuInstructions.getCurrentEntry()).thenReturn(1);
-
-        keyStroke = new KeyStroke(KeyType.Enter);
-
-        controller.step(game, keyStroke, time);
-
-        Mockito.verify(game, Mockito.never()).setState(Mockito.any(MenuInitialState.class));
-    }*/
 }

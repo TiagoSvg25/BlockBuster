@@ -4,8 +4,6 @@ import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.elements.BlockCollisions.BlockCollision;
 import com.t07g02.blockbuster.model.game.elements.BlockCollisions.LifeBlockCollision;
 import com.t07g02.blockbuster.model.game.elements.LifeBlock;
-import com.t07g02.blockbuster.model.game.elements.NormalBlock;
-import com.t07g02.blockbuster.model.game.elements.PowerBlock;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import com.t07g02.blockbuster.model.game.elements.Block;

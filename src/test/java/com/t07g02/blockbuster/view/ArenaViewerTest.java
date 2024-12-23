@@ -6,17 +6,10 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import com.t07g02.blockbuster.model.game.Arena;
 import com.t07g02.blockbuster.model.game.ArenaBuilder;
-import com.t07g02.blockbuster.model.game.elements.Ball;
-import com.t07g02.blockbuster.model.game.elements.Element;
 import com.t07g02.blockbuster.viewer.ArenaViewer;
-import com.t07g02.blockbuster.viewer.BallViewer;
-import com.t07g02.blockbuster.viewer.ElementViewer;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.mockito.runners.MockitoJUnitRunner;
-import org.w3c.dom.Text;
 
 import java.io.IOException;
 
@@ -26,8 +19,6 @@ public class ArenaViewerTest {
     private ArenaViewer arenaViewer;
     private ArenaBuilder arenaBuilder;
     private TextGraphics graphics,graphicsSides;
-    private Element element;
-    private ElementViewer elementViewer;
     @BeforeEach
     public void setup() throws IOException {
         arena = new Arena(77,45,0,0);
